@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T08:24:07.059Z",
+  "generatedAt": "2026-12-09T08:24:12.446Z",
   "items": [
     {
       "name": "All of Us",
@@ -40,6 +40,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/video/leumos-ai/",
       "pricing": "freemium",
       "submitterGithub": "pravit12"
+    },
+    {
+      "name": "Linkly AI",
+      "slug": "linkly-ai",
+      "category": "productivity",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/productivity/linkly-ai/",
+      "pricing": "freemium",
+      "submitterGithub": "playzuu2026-create"
     },
     {
       "name": "MCP360",
