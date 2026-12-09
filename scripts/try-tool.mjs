@@ -1013,9 +1013,12 @@ async function tryTool(browser, target) {
     if (rec.verdict === 'UNVERIFIED') {
       const bytes = rec.observed.artifacts.filter(a => a.bytes >= 8192)
       const hasBytes = bytes.length > 0
-      // 可归因字节：URL 命中生成特征；或来自站外 API 域名（同一主域的静态图不算）
+      // 可归因字节：URL 命中生成特征；或来自真正的站外 API 域名。
+      // 同站子域（如 media.ugcfy.ai 之于 ugcfy.ai）是官网营销资产，不是站外 API——
+      // ugcfy.ai 假阳性就是 media.ugcfy.ai/marketing/landing/examples-*.mp4 被当成产物。
+      const sameSite = (a, b) => !!a && !!b && (a === b || a.endsWith(`.${b}`) || b.endsWith(`.${a}`))
       const attributableBytes = bytes.filter(a =>
-        a.attributed === true || (a.source && a.source !== host && a.source !== rec.observed.final_host)
+        a.attributed === true || (a.source && !sameSite(a.source, host) && !sameSite(a.source, rec.observed.final_host))
       )
       const postCall = newCalls.some(n => n.method !== 'GET' && (n.type.startsWith('application/json') || ARTIFACT_TYPES.some(re => re.test(n.type))))
       const called = postCall || rec.observed.providers_seen.length > 0
