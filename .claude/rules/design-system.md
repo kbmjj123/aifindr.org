@@ -453,9 +453,9 @@ body::before {
 }
 ```
 
-**主导航列表**：🏠 Home / 🔥 Trending / ⭐ Featured / 🆕 New / 🎯 All Tools
+**主导航列表**：🏠 Home / 🔥 Trending / 🆕 New / 🎯 All Tools（Featured 入口已移除：首页 Featured 区仅在有 `featured=1` 工具时显示，避免死锚点）
 
-**统计区**：单个 `.sidebar-stats.sidebar-stats-compact` 四格（2×2）—— Tools / Sites / Lists / Contributors+，数字 16px `text-primary`（弱化，导航才是主角）。数据来源 `/api/stats`。
+**统计区**：单个 `.sidebar-stats.sidebar-stats-compact` 四格（2×2）—— Tools / Sites / Lists / Contributors，展示真实数量（不加 "+"），数字 16px `text-primary`（弱化，导航才是主角）。数据来源 `/api/stats`。
 
 **提交外链导航**（独立分区 `Backlink Directory`）：🌐 All Sites → `/backlink-sites` / 🏆 Curated Lists → `/submission-lists`。数量不重复展示在导航项上，只在顶部统计区出现。用户可见术语统一为 `Submission Sites` / `Submission Lists`（路由 `/backlink-sites` 为历史 SEO 资产，保留不改）。
 
