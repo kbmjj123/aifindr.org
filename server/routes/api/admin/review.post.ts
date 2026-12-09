@@ -4,6 +4,7 @@ import { verifyAdmin } from '~/server/utils/auth'
 import { getNotifyEmail, sendEmail } from '~/server/utils/email'
 import { notifySearchEngines } from '~/server/utils/seo'
 import { writeListingPage, pagesListingUrl, writeListingsIndex } from '~/server/utils/githubBacklink'
+import { checkPublishReadiness } from '~/server/utils/publishReadiness'
 import type { ListingPageResult } from '~/server/utils/githubBacklink'
 import type { UserRecord } from '~/server/utils/jwt'
 
@@ -39,6 +40,18 @@ export default defineEventHandler(async (event) => {
   }
   if (tool.status !== 'pending') {
     throw createError({ statusCode: 400, statusMessage: `Tool has already been reviewed (current status: ${tool.status})` })
+  }
+
+  // 收录门槛：图标 / 截图 / 正文齐全即可上架，不依赖 L3 实测 verdict。
+  // 实测只决定 verified 徽章（由 AdminToolEdit 单独设置），本接口不写 verified。
+  if (status === 'active') {
+    const missing = checkPublishReadiness(tool)
+    if (missing.length) {
+      throw createError({
+        statusCode: 400,
+        statusMessage: `Not ready to publish — missing: ${missing.join(', ')}. Complete these before approving.`,
+      })
+    }
   }
 
   const now = new Date().toISOString().slice(0, 19).replace('T', ' ')

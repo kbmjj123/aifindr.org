@@ -110,11 +110,13 @@ Playwright 1.60 + 本机 Chrome，串行访问，单站点预算 120 秒。**做
 验证码（Turnstile / reCAPTCHA / hCaptcha）、任一支付字段、手机实名、IP 风控封禁。
 另外页面自己报错（`generation failed` 等）会被记成 `FAILED`——**这是有效负面证据，不是失败**。
 
-### L4 合成与发布
-只有 `VERIFIED` 才生成页面。
+### L4 合成与发布（早期设想，已被现行规则取代）
 
-写入现有表字段，**不需要改表结构**：
-`verified=1` · `last_verified=<ISO>` · `reviewer_note=<证据摘要>` · `data_source='agent_l3'`
+早期设想是「只有 `VERIFIED` 才生成页面」，那是测评站思路。现行目录站规则是**收录与认证分离**：
+
+- **收录**由 `POST /api/admin/review` 决定，门槛是素材齐全（`logo` + 截图 + 正文 ≥ 100 词，见 `server/utils/publishReadiness.ts`），**不看 L3 verdict**。
+- **认证**才看 L3：`VERIFIED` 决定 `verified=1` · `last_verified=<ISO>` · `reviewer_note=<证据摘要>` · `data_source='agent_l3'`，由后台 `AdminToolEdit` 单独设置。
+- `UNVERIFIED` 照常收录，但 `verified=0` 且不写 `claim_vs_actual`。**绝不把 `UNVERIFIED` 写成 `VERIFIED`**——可以收录，但不可以撒谎。
 
 ## 四、身份层：邮箱寻址与节流机制
 

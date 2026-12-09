@@ -161,6 +161,13 @@ aifindr.org/
 - 事实源是 `reports/evidence/`，联网只补定价/FAQ/alternatives；**UNVERIFIED 绝不能写成 VERIFIED**（设计见 `docs/verification-agent-plan.md`）
 - 在线表单提交（`data_source='user_submit'`）进 D1 后，由人工/agent 把域名交给该 skill 启动流水线；skill 只产出本地 MD，发布仍在后台完成
 
+### 收录与认证分离（发布规则）
+
+- **收录门槛**：官网可访问 + `logo` + 至少 1 张 `screenshots` + `body` ≥ 100 词。由 `server/utils/publishReadiness.ts` 校验，`POST /api/admin/review` 在 `status='active'` 时强制；缺失项在 400 里逐条列出，不做静默放行。
+- **实测认证**：L3 verdict（`VERIFIED` / `UNVERIFIED` / `PARTIAL`）只决定 `tools.verified` 徽章与 `claim_vs_actual` 一手信息，**不阻塞收录**。`review.post` 不写 `verified`；徽章由后台 `AdminToolEdit` 单独设置。
+- **红线**：`UNVERIFIED` 绝不能写成 `VERIFIED`。未实测通过也可以收录，但必须 `verified=0`、不写 `claim_vs_actual`。
+- 在线提交（`submit.post.ts`）已强制上述素材，新提交天然就绪；历史 pending 数据缺失时先补全再发布。
+
 ### 创建组件 / 页面
 1. 组件先读 `design-system.md`；页面先读 `tech-stack.md` + `product-scope.md` + `design-system.md`，SEO 相关再读 `seo.md`
 2. 颜色只用 CSS 变量（`var(--color-...)`），禁止硬编码 `#...` / `rgba(...)`；暗色主题由变量系统自动处理
