@@ -69,4 +69,8 @@ docs/
 scripts/*
 !scripts/build-submission-sites.mjs
 !scripts/build-rss.mjs
+!scripts/daily-audit.mjs
+!scripts/org.aifindr.daily-audit.plist
 !scripts/lib/
+
+data/tool-pages/*

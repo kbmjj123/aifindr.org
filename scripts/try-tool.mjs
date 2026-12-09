@@ -93,6 +93,14 @@ const PROVIDERS = [
 // 产物类型：network 层看到这些，基本可以认定真的跑出了东西
 const ARTIFACT_TYPES = [/^image\/(png|jpeg|webp|gif|avif)/, /^audio\//, /^video\//, /^application\/zip/, /^application\/octet-stream/]
 
+// 静态站点资产 ≠ 生成产物。历史上两次 VERIFIED 假阳性都是站点自己的图：
+//   10xhuman.net  → logo-10xhuman-transparent.png（登录页上的 logo）
+//   photogenerai  → /images/photo-generator/fusion-before...（官网营销示例图）
+// 这些 URL 命中即不认定为产物，必须按完整 URL（含 query）判断。
+const STATIC_ASSET_URL = /\/(logo|logos|brand|banner|hero|favicon|avatar|icon|sprite|placeholder|template|og[-_]?image|social[-_]?preview|before|after|sample|example|demo|screenshot|illustration|feature)[/._-]|[\/](logo|icon|favicon|avatar|og[-_]?image)[.-]|\?(url=.*\/images\/|.*(before|after|sample|example))/i
+// 真产物常见特征：blob/data、下载链接、API 路径、带随机 id 的结果 URL
+const GENERATED_URL = /^(blob:|data:)|\/(api|generate|generations|output|result|results|render|download|export|job|task|files?)\/|[?&](id|job|task|result|output)=/i
+
 const ACTION_WORDS = [
   'generate', 'create', 'convert', 'remove', 'upscale', 'enhance', 'start',
   'run', 'submit', 'split', 'separate', 'describe', 'translate', 'process',
@@ -406,24 +414,31 @@ async function persistArtifact(page, out, dir) {
 
   for (const [i, img] of (out.images || []).slice(0, 2).entries()) {
     if (!/^(blob|data|https?):/i.test(img.src)) continue
+    // 站点自己的 logo / banner / 营销示例图不是产物（10xhuman 的 logo 就栽在这里）
+    if (STATIC_ASSET_URL.test(img.src)) continue
     const got = await grab(img.src)
     if (!got) continue
     // 8KB 以下基本是 UI 占位图；留着会把「看起来很像产物」的假证据混进来
     if (got.buf.length < 8192) continue
     const file = `artifact-${i}.${extOf(got.type, 'png')}`
     await writeFile(resolve(dir, file), got.buf)
-    saved.push({ file, bytes: got.buf.length, kind: got.type || 'image', dims: `${img.w}x${img.h}` })
+    saved.push({ file, bytes: got.buf.length, kind: got.type || 'image', dims: `${img.w}x${img.h}`,
+      source: (() => { try { return new URL(img.src).hostname } catch { return '' } })(),
+      url: img.src.slice(0, 200), attributed: GENERATED_URL.test(img.src) })
   }
 
   // 音频/视频：vocalseparator 的产物就是两个 <audio>，只抓 <img> 会整个漏掉
   for (const [i, m] of (out.media || []).slice(0, 2).entries()) {
     if (!m.src || m.src === 'none') continue
+    if (STATIC_ASSET_URL.test(m.src)) continue
     const got = await grab(m.src)
     if (!got) continue
     if (got.buf.length < 4096) continue
     const file = `artifact-media-${i}.${extOf(got.type, m.tag === 'audio' ? 'wav' : 'mp4')}`
     await writeFile(resolve(dir, file), got.buf)
-    saved.push({ file, bytes: got.buf.length, kind: got.type || `${m.tag}/*` })
+    saved.push({ file, bytes: got.buf.length, kind: got.type || `${m.tag}/*`,
+      source: (() => { try { return new URL(m.src).hostname } catch { return '' } })(),
+      url: m.src.slice(0, 200), attributed: GENERATED_URL.test(m.src) })
   }
 
   if (out.resultText) {
@@ -581,7 +596,7 @@ async function tryTool(browser, target) {
         if (/^https?:/.test(u) && !/\.(css|js|map|woff2?|ttf|ico)(\?|$)/i.test(u)) {
           netLog.push({ url: u, method: req.method(), status: res.status(), type, size: Number(res.headers()['content-length']) || 0 })
         }
-        if (collecting.on && ARTIFACT_TYPES.some(re => re.test(type)) && !/\/(logo|avatar|icon|placeholder|sprite)/i.test(u)) {
+        if (collecting.on && ARTIFACT_TYPES.some(re => re.test(type)) && !STATIC_ASSET_URL.test(u)) {
           collecting.pending.push((async () => {
             try {
               const buf = await res.body()
@@ -944,7 +959,8 @@ async function tryTool(browser, target) {
       const ext = (a.type.split('/')[1] || 'bin').split(';')[0].replace(/[^a-z0-9]/g, '')
       const file = `artifact-net-${i}.${ext === 'octet-stream' ? 'bin' : ext}`
       await writeFile(resolve(dir, file), a.buf)
-      rec.observed.artifacts.push({ file, bytes: a.bytes, kind: a.type, source: hostOf(a.url) })
+      rec.observed.artifacts.push({ file, bytes: a.bytes, kind: a.type, source: hostOf(a.url),
+        url: a.url.slice(0, 200), attributed: GENERATED_URL.test(a.url) })
       step(`捕获网络产物 ${fmtBytes(a.bytes)}（${a.type}）`)
     }
 
@@ -989,17 +1005,35 @@ async function tryTool(browser, target) {
     rec.observed.providers_seen = [...seen]
     if (rec.observed.providers_seen.length) step(`网络层检出 AI 供应商：${rec.observed.providers_seen.join(', ')}`)
 
-    // ── 判定：没有字节就没有 VERIFIED ──
-    // 一次 POST 请求 ≠ 产出。它经常只是「创建项目 / 埋点 / 拉取配额」。
-    // 只有真的把产物字节存下来了，才配得上 VERIFIED；调用发生了但没取回东西，只能是 PARTIAL。
+    // ── 判定：字节 + 可归因，才配 VERIFIED ──
+    // 两次假阳性证明「有字节」远远不够：
+    //   10xhuman 的 logo、photogenerai 的营销示例图都过了 8KB 门槛。
+    // 现在要求产物满足至少一条归因条件：URL 命中生成特征（api/generate/blob/download…）、
+    // 来自站外 API 域名，或伴随真实模型供应商调用。纯静态文件路径不算产物。
     if (rec.verdict === 'UNVERIFIED') {
-      const hasBytes = rec.observed.artifacts.some(a => a.bytes >= 8192)
+      const bytes = rec.observed.artifacts.filter(a => a.bytes >= 8192)
+      const hasBytes = bytes.length > 0
+      // 可归因字节：URL 命中生成特征；或来自站外 API 域名（同一主域的静态图不算）
+      const attributableBytes = bytes.filter(a =>
+        a.attributed === true || (a.source && a.source !== host && a.source !== rec.observed.final_host)
+      )
       const postCall = newCalls.some(n => n.method !== 'GET' && (n.type.startsWith('application/json') || ARTIFACT_TYPES.some(re => re.test(n.type))))
       const called = postCall || rec.observed.providers_seen.length > 0
-
-      if (hasBytes || hasDownloadLink) {
+      // 登录墙守卫：点击后跳到 sign-in / 注册墙时不允许 VERIFIED（10xhuman 就是登录页）
+      const signInWall = await page.evaluate(() => {
+        const t = (document.body.innerText || '').toLowerCase()
+        return /sign in to continue|enter your email and password|continue with google|log in to continue/.test(t)
+          || !!document.querySelector('input[type=password]')
+      }).catch(() => false)
+      if (signInWall && !attributableBytes.length) {
+        rec.verdict = 'BLOCKED_LOGIN'
+        rec.reasons.push('执行后进入登录墙，未产出可归因结果')
+      } else if ((attributableBytes.length > 0 || hasDownloadLink) && !signInWall) {
         rec.verdict = 'VERIFIED'
-        rec.reasons.push('实测产出且留有字节级证据' + (rec.observed.providers_seen.length ? `（模型供应商：${rec.observed.providers_seen.join('/')}）` : ''))
+        rec.reasons.push('实测产出且留有可归因字节级证据' + (rec.observed.providers_seen.length ? `（模型供应商：${rec.observed.providers_seen.join('/')}）` : ''))
+      } else if (hasBytes && !attributableBytes.length) {
+        // 有字节但来源可疑（静态资产），不升级为 VERIFIED
+        rec.reasons.push('捕获到字节但无法归因到本次生成（疑似站点静态资产），不判定 VERIFIED')
       } else if (strictText && called) {
         rec.verdict = 'VERIFIED'
         rec.reasons.push('产出文字结果且伴随真实的后端调用')

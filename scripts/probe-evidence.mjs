@@ -315,8 +315,14 @@ async function probe(target) {
         if (hit) {
           facts.tos.banned = true
           facts.tos.hit = String(hit).slice(0, 60)
-          facts.tos.context = (body.match(new RegExp(`.{0,50}${String(hit).slice(1, -4)}.{0,50}`, 'i')) || [''])[0]
-          hard(`ToS 限制自动化访问（命中 /${String(hit).slice(1, 34)}/）`)
+          // 必须用 hit.source：String(hit).slice(1,-4) 会吞掉正则末尾的 ')'，
+          // 构造出 Unterminated group 并让整个 L2 崩溃（seedaudio15.com 实测触发）。
+          const context = (body.match(new RegExp(`.{0,50}${hit.source}.{0,50}`, 'i')) || [''])[0]
+          facts.tos.context = context
+          // 设计文档 §181-187：ToS 只作合规确认，不是筛选器（实测命中全是误杀）。
+          // 典型误杀："Use automated systems to access the service without permission"
+          // 禁止的是「未经许可」的访问，而非所有自动化。记录但不动 verdict。
+          reasons.push(`ToS 含自动化访问条款（仅记录，不作为淘汰依据）：${context.slice(0, 120)}`)
         }
       } else if (!t.ok) {
         facts.tos.state = 'error'

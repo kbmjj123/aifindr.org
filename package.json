@@ -10,6 +10,7 @@
     "preview": "nuxi preview",
     "typecheck": "nuxi typecheck",
     "audit": "node scripts/audit-submissions.mjs",
+    "audit:daily": "node scripts/daily-audit.mjs",
     "probe": "node scripts/probe-evidence.mjs",
     "try": "node scripts/try-tool.mjs",
     "identity": "node scripts/lib/identity.mjs",

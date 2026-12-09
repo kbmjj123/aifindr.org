@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>org.aifindr.daily-audit</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/kbmjj123/.nvm/versions/node/v22.16.0/bin/node</string>
+    <string>/Users/kbmjj123/Desktop/fullstack/aifindr.org/scripts/daily-audit.mjs</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>/Users/kbmjj123/Desktop/fullstack/aifindr.org</string>
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>9</integer>
+    <key>Minute</key>
+    <integer>0</integer>
+  </dict>
+  <key>StandardOutPath</key>
+  <string>/Users/kbmjj123/Desktop/fullstack/aifindr.org/reports/daily-audit/launchd.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/kbmjj123/Desktop/fullstack/aifindr.org/reports/daily-audit/launchd.err.log</string>
+  <key>RunAtLoad</key>
+  <false/>
+</dict>
+</plist>
