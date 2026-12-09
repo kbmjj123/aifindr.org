@@ -4,7 +4,7 @@
       <circle cx="11" cy="11" r="8" />
       <path d="M21 21l-4.35-4.35" />
     </svg>
-    <span v-if="!compact" class="placeholder">Search 500+ AI tools...</span>
+    <span v-if="!compact" class="placeholder">Search AI tools...</span>
     <span v-if="!compact" class="kbd">{{ isMac ? '⌘' : 'Ctrl' }}K</span>
   </div>
 </template>

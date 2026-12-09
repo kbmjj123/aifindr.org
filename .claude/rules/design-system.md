@@ -1140,7 +1140,7 @@ h1.hero-title em { font-style: normal; color: var(--color-accent); }
 ## 二十四、SEO Meta 模板
 
 ```
-首页：   title「aifindr.org – Discover 500+ AI Tools, Free & Open Source」
+首页：   title「aifindr.org — Discover AI Tools, Free & Open Source」
 分类页： title「Best [Category] AI Tools in 2026 – aifindr.org」
 详情页： title「[Tool Name] – [One-line Description] | aifindr.org」（description 取 meta_description 字段）
 博客：   title「[文章标题] | aifindr.org Blog」
