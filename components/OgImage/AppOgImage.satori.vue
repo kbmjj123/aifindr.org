@@ -110,7 +110,7 @@
           <!-- 统计数字 -->
           <div style="display: flex; gap: 8px; margin-top: 6px;">
             <div style="display: flex; flex-direction: column; align-items: center; flex: 1; padding: 12px 8px; background: #0d0d0d; border: 1px solid #1a1a1a; border-radius: 10px;">
-              <span style="display: flex; font-size: 20px; font-weight: 800; color: #c8ff00; letter-spacing: -1px;">500+</span>
+              <span style="display: flex; font-size: 20px; font-weight: 800; color: #c8ff00; letter-spacing: -1px;">AI</span>
               <span style="display: flex; font-size: 10px; color: #3a3a3a; letter-spacing: 0.06em; text-transform: uppercase; margin-top: 3px;">Tools</span>
             </div>
             <div style="display: flex; flex-direction: column; align-items: center; flex: 1; padding: 12px 8px; background: #0d0d0d; border: 1px solid #1a1a1a; border-radius: 10px;">

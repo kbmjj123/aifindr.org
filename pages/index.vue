@@ -28,7 +28,7 @@
   </section>
 
   <!-- ═══ Featured 区 ═══ -->
-  <section id="featured" class="mb-10" style="scroll-margin-top: 68px">
+  <section v-if="featured.length > 0" id="featured" class="mb-10" style="scroll-margin-top: 68px">
     <div class="flex items-center justify-between mb-4">
       <h2 class="font-sans font-bold text-[16px]" style="color: var(--color-text-primary)">⭐ Featured Tools</h2>
       <span class="font-body text-[11px]" style="color: var(--color-text-muted)">Handpicked</span>
@@ -155,6 +155,6 @@ const recent = computed(() => homeData.value?.recent ?? [])
 const catCounts = computed(() => homeData.value?.categoryCounts ?? {})
 
 usePageSeo({
-  description: 'Find the best AI tools for any task. Open-source AI tools directory with 500+ tools across 12 categories. Submit your tool, get free backlinks.',
+  description: 'Find the best AI tools for any task. Open-source AI tools directory across 12 categories. Submit your tool, get free backlinks.',
 })
 </script>

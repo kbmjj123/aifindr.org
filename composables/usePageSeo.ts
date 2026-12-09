@@ -1,7 +1,7 @@
 import type { MaybeRefOrGetter } from 'vue'
 
 const SITE_NAME = 'aifindr.org'
-const TAGLINE = 'Discover 500+ AI Tools, Free & Open Source'
+const TAGLINE = 'Discover AI Tools, Free & Open Source'
 const DESC_SEPARATOR = ' — '
 const TITLE_SEPARATOR = ' | '
 
