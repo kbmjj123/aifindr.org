@@ -57,5 +57,14 @@ export const exchangeLinks: ExchangeLink[] = [
     imageWidth: 175,
     imageHeight: 55,
     alt: 'Featured on Findly.tools',
-  }
+  },
+  {
+    name: 'Acid Tools',
+    url: 'https://acidtools.com/ai/aifindr',
+    type: 'image',
+    imageUrl: 'https://acidtools.com/assets/images/badge.png',
+    imageWidth: 175,
+    imageHeight: 54,
+    alt: 'Listed on Acid Tools',
+  },
 ]
