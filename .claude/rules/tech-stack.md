@@ -12,7 +12,7 @@
 | 样式 | Tailwind CSS v4 + `@tailwindcss/postcss` | 无 `tailwind.config.ts`；主题变量写在 `assets/css/main.css` |
 | 内容 | `@nuxt/content` v3 | 已安装，但**工具数据不走它**；工具正文是 D1 `tools.body` 中的 Markdown 字符串 |
 | SEO | `@nuxtjs/seo` | sitemap / robots / 运行时 OG 图 / schema-org |
-| 数据库 | Cloudflare D1 `DB` | `schema/init.sql`，16 张表（含外链提交平台目录 7 张） |
+| 数据库 | Cloudflare D1 `DB` | `schema/init.sql`，17 张表（含外链提交平台目录 7 张） |
 | 缓存 | Cloudflare KV `CACHE` | 已绑定；工具列表接口当前**未**接入缓存 |
 | 对象存储 | Cloudflare R2 `CDN` | 公开地址 `https://cdn.aifindr.org` |
 | 后端 | Nitro server routes | `server/routes/api/` 约 62 个端点，与页面同一 Worker |
@@ -123,6 +123,7 @@ export default defineEventHandler(async (event) => {
 
 - 列表查询必须带 `status = 'active'` 过滤；所有用户输入必须参数化 `.bind(...)`
 - `/api/tools` 支持 `category`、`sub_category`、`pricing`（逗号分隔）、`platform`、`tags`（逗号分隔）、`sort=latest|trending|featured`、`page`、`pageSize`（上限 100），实现见 `server/routes/api/tools.get.ts`
+- `/api/home` 是首页专用聚合端点，一次返回 trending / featured / recent / categoryCounts，实现见 `server/routes/api/home.get.ts`；首页不要再发多个 `/api/tools` 请求
 - **禁止**用 `queryCollection('tools')` 读取工具数据：没有 `content/tools` 集合，数据全在 D1
 
 **前端**：统一通过 `composables/useApi.ts`
@@ -140,7 +141,7 @@ const { tools, total } = await get<ToolListResponse>('/api/tools', { query: { ca
 
 | 分组 | 端点 |
 |------|------|
-| 工具 | `tools.get`、`tools/[category]/[slug].get`、`tools/search.get`、`tools/check-name.get`、`tools/links.get` |
+| 工具 | `home.get`（首页四区块聚合）、`tools.get`、`tools/[category]/[slug].get`、`tools/search.get`、`tools/check-name.get`、`tools/links.get` |
 | 提交/上传 | `submit.post`、`upload.post`、`upload/sign.post`、`file/[...key].get`、`admin/upload-from-url.post` |
 | 统计 | `stats.get`、`click/[id].post`、`view/[id].post` |
 | 认证 | `auth/github.get`、`auth/callback.get`、`auth/me.get`、`auth/dev-login.get` |

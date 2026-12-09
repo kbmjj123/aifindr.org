@@ -74,7 +74,7 @@ wrangler d1 execute aifindr-db --local  --file=./schema/seed-submission-sites.sq
 wrangler d1 execute aifindr-db --remote --file=./schema/seed-submission-sites.sql
 ```
 
-`schema/init.sql` 定义 16 张表，是表结构的唯一事实来源；`schema/reset.sql` 用于重置本地库。修改表结构时同步更新 `product-scope.md` 与 `CLAUDE.md`。
+`schema/init.sql` 定义 17 张表，是表结构的唯一事实来源；`schema/reset.sql` 用于重置本地库。修改表结构时同步更新 `product-scope.md` 与 `CLAUDE.md`。
 
 `seed-submission-sites.sql` 可重复导入：快照行用 UPSERT 更新，但后台编辑过的行（`data_source='admin'`）、管理员新增的站点、`source='manual'` 的分类标签、`confirmed=1` 的关系、以及榜单的策展字段（`status` / `kind` / `filters` / `sort` / `pinned_order` / `include` / `exclude` / 文案 / FAQ / SEO）都会被保留。**重跑后请在 `/admin/submission-lists` 点一次「Refresh all lists」**，以恢复 pinned 成员的排序位置。
 
@@ -153,6 +153,15 @@ wrangler d1 execute aifindr-db --local  --file=./schema/migrate-page-rank.sql   
 > SQLite 的 `ADD COLUMN` 不支持 `IF NOT EXISTS`，脚本**不幂等**：对已含列的库执行必然报 `SQLITE_ERROR: duplicate column name: page_rank`。看到这个错误说明列已存在、库是完整的，直接跳过即可，无需回滚；不要把它放进常规初始化/部署流程。
 > 若之后重跑 ETL 且新 seed 含新列 INSERT，导入前同样先用上面的检查命令确认列已存在。
 
+**新增「工具 × 日期」统计表**：旧库（建表时还没有 `tool_daily_stats`）执行一次；新库由 `schema/init.sql` 建表时自带，不要执行：
+
+```bash
+wrangler d1 execute aifindr-db --remote --file=./schema/migrate-tool-daily-stats.sql
+wrangler d1 execute aifindr-db --local  --file=./schema/migrate-tool-daily-stats.sql
+```
+
+该脚本用 `CREATE TABLE IF NOT EXISTS`，幂等。**部署依赖 `/api/home` 的代码前必须先完成迁移**——否则 `tool_daily_stats` 不存在会导致首页聚合与点击/浏览上报失败。
+
 ### 5.3 构建并部署
 
 ```bash
@@ -173,11 +182,11 @@ curl -I https://aifindr.org/tools
 | cron | 处理函数 |
 |------|---------|
 | `0 9 * * *` | `handleCronDailyOps` |
-| `0 3 * * *` | `handleCronLinkChecker` → `handleCronSubmissionSitesCheck` → `handleCronDomainRating`（顺序执行，各自 try/catch 隔离） |
+| `0 3 * * *` | `handleCronLinkChecker` → `handleCronSubmissionSitesCheck` → `handleCronDomainRating` → `handleCronToolStatsRetention`（顺序执行，各自 try/catch 隔离） |
 | `0 8 1 * *` | `handleCronMonthlyReport` |
 | `0 14 * * 1` | `handleCronNewsletter` |
 
-**Workers Free 账户上限 5 个 cron trigger**，因此三个每日批量巡检合并到同一个 `0 3 * * *`；新增定时任务时优先并入已有 trigger，否则部署会报 `code: 10072`（超过免费额度）。改动涉及 `wrangler.toml`、`server/plugins/scheduled.ts`、`server/utils/cron.ts` 三处。`handleCronSubmissionSitesCheck` 每天滚动 HEAD 检查 60 条 `submission_sites`（约 14 天轮完），更新 `last_checked_at` 与 `availability`；`handleCronDomainRating` 每日批量刷新 `page_rank`（Open PageRank 免费 API，依赖 secret `OPENPAGERANK_API_KEY`，未配置则跳过）。两者都**不刷新 Ahrefs `domain_rating`**（无公开免费 API，绕过违反其 ToS），DR 保持快照并在详情页标注口径。
+**Workers Free 账户上限 5 个 cron trigger**，因此四个每日批量任务合并到同一个 `0 3 * * *`；新增定时任务时优先并入已有 trigger，否则部署会报 `code: 10072`（超过免费额度）。改动涉及 `wrangler.toml`、`server/plugins/scheduled.ts`、`server/utils/cron.ts` 三处。`handleCronSubmissionSitesCheck` 每天滚动 HEAD 检查 60 条 `submission_sites`（约 14 天轮完），更新 `last_checked_at` 与 `availability`；`handleCronDomainRating` 每日批量刷新 `page_rank`（Open PageRank 免费 API，依赖 secret `OPENPAGERANK_API_KEY`，未配置则跳过）。两者都**不刷新 Ahrefs `domain_rating`**（无公开免费 API，绕过违反其 ToS），DR 保持快照并在详情页标注口径。`handleCronToolStatsRetention` 删除 90 天前的 `tool_daily_stats` 行，保持热门查询轻量。
 
 对应的 `/api/cron/*.post.ts` HTTP 入口统一由 `server/utils/cronAuth.ts` 校验 `x-cron-secret`（值为 `CRON_SECRET`），防止扫描器无限触发邮件与巡检写入；`cloudflare:scheduled` 直接调用 `server/utils/cron.ts`，不经过这些路由，不受影响。外部定时任务需带该请求头，未配置 secret 时端点返回 503。
 
@@ -189,6 +198,7 @@ curl -I https://aifindr.org/tools
 
 | 方法 | 路径 | 参数 | 说明 |
 |------|------|------|------|
+| `GET` | `/api/home` | — | 首页四区块聚合：`{ trending, featured, recent, categoryCounts }` |
 | `GET` | `/api/tools` | `?category` `?sub_category` `?pricing=free,freemium` `?platform` `?tags` `?sort` `?page` `?pageSize` | 列表，强制 `status='active'`，返回 `{ tools, total, page, pageSize }` |
 | `GET` | `/api/tools/:category/:slug` | — | 详情（含标签、正文、FAQ） |
 | `GET` | `/api/tools/search` | `?q` | 搜索 |

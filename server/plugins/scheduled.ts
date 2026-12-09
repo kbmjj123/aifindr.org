@@ -1,5 +1,5 @@
 import { defineNitroPlugin } from 'nitropack/runtime/plugin'
-import { handleCronDailyOps, handleCronLinkChecker, handleCronMonthlyReport, handleCronNewsletter, handleCronSubmissionSitesCheck, handleCronDomainRating } from '../utils/cron'
+import { handleCronDailyOps, handleCronLinkChecker, handleCronMonthlyReport, handleCronNewsletter, handleCronSubmissionSitesCheck, handleCronDomainRating, handleCronToolStatsRetention } from '../utils/cron'
 
 export default defineNitroPlugin((nitroApp) => {
   nitroApp.hooks.hook('cloudflare:scheduled', async ({ controller, env }) => {
@@ -12,6 +12,7 @@ export default defineNitroPlugin((nitroApp) => {
           ['link-checker', handleCronLinkChecker],
           ['submission-sites-check', handleCronSubmissionSitesCheck],
           ['domain-rating', handleCronDomainRating],
+          ['tool-stats-retention', handleCronToolStatsRetention],
         ] as const) {
           try {
             await task(env)

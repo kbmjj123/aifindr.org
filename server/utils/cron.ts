@@ -302,3 +302,13 @@ export async function handleCronDomainRating(env: CloudflareEnv): Promise<{ chec
   await env.CACHE.delete('submission-sites:facets').catch(() => {})
   return { checked: targets.length, updated, skipped: false }
 }
+
+/** Cron 7: Prune tool daily stats older than 90 days so trending queries stay bounded. */
+export async function handleCronToolStatsRetention(env: CloudflareEnv): Promise<{ deleted: number }> {
+  const result = await env.DB.prepare(
+    "DELETE FROM tool_daily_stats WHERE stat_date < date('now', '-90 days')"
+  ).run()
+  const deleted = result.meta.changes ?? 0
+  logger.info('cron', `Cron 7: pruned ${deleted} old tool_daily_stats rows`)
+  return { deleted }
+}

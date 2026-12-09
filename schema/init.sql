@@ -53,6 +53,17 @@ CREATE INDEX IF NOT EXISTS idx_tools_clicks      ON tools(click_count DESC);
 CREATE INDEX IF NOT EXISTS idx_tools_cat_status  ON tools(category, status);
 CREATE INDEX IF NOT EXISTS idx_tools_cat_subcat  ON tools(category, sub_category);
 
+-- 按「工具 × 日期」聚合的点击/浏览统计，仅服务首页近 7 天热门排序。
+-- 累计计数仍保留在 tools.click_count / tools.view_count（详情页展示）。
+CREATE TABLE IF NOT EXISTS tool_daily_stats (
+  tool_id   INTEGER NOT NULL REFERENCES tools(id) ON DELETE CASCADE,
+  stat_date TEXT NOT NULL,                 -- 'YYYY-MM-DD'（UTC）
+  clicks    INTEGER NOT NULL DEFAULT 0,
+  views     INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (tool_id, stat_date)
+);
+CREATE INDEX IF NOT EXISTS idx_tds_date ON tool_daily_stats(stat_date);
+
 CREATE TABLE IF NOT EXISTS tool_tags (
   tool_id  INTEGER NOT NULL REFERENCES tools(id) ON DELETE CASCADE,
   tag      TEXT NOT NULL,

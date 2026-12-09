@@ -26,11 +26,12 @@
 
 ---
 
-## 二、D1 数据库（`schema/init.sql`，16 张表）
+## 二、D1 数据库（`schema/init.sql`，17 张表）
 
 | 表 | 用途 |
 |---|---|
 | `tools` | 工具主表，含 Markdown 正文、审核字段、统计计数 |
+| `tool_daily_stats` | 按「工具 × 日期」聚合的点击/浏览，服务首页近 7 天热门排序 |
 | `tool_tags` | 工具标签（`tool_id` + `tag` + `type`） |
 | `users` | GitHub OAuth 用户 |
 | `email_logs` | 邮件发送记录 |
@@ -76,7 +77,7 @@
 | `submitter_site` / `submitter_github` / `submitter_id` | 提交者信息，外链体系核心 |
 | `content_path` / `data_source` | 历史内容路径字段、数据来源 |
 | `featured` / `verified` / `editor_pick` | 运营标记 |
-| `click_count` / `view_count` | 点击与浏览计数 |
+| `click_count` / `view_count` | 全时段累计点击与浏览计数（详情页展示）；近 7 天热度见 `tool_daily_stats` |
 | `reject_reason` / `reviewer_note` / `reviewed_at` | 审核信息 |
 | `submitted_at` / `last_verified` / `updated_at` | 时间戳 |
 
@@ -131,7 +132,7 @@ https://cdn.aifindr.org/tools/{category}/{slug}/
 
 | 分组 | 端点 |
 |---|---|
-| 工具 | `tools.get`、`tools/[category]/[slug].get`、`tools/search.get`、`tools/check-name.get`、`tools/links.get` |
+| 工具 | `home.get`（首页四区块聚合）、`tools.get`、`tools/[category]/[slug].get`、`tools/search.get`、`tools/check-name.get`、`tools/links.get` |
 | 提交/上传 | `submit.post`、`upload.post`、`upload/sign.post`、`file/[...key].get`、`admin/upload-from-url.post` |
 | 统计 | `stats.get`、`click/[id].post`、`view/[id].post` |
 | 认证 | `auth/github.get`、`auth/callback.get`、`auth/me.get`、`auth/dev-login.get` |
@@ -142,6 +143,8 @@ https://cdn.aifindr.org/tools/{category}/{slug}/
 | Webhook | `webhooks/lemonsqueezy.post` |
 
 `/api/tools` 查询参数：`category`、`sub_category`、`pricing`（逗号分隔）、`platform`、`tags`（逗号分隔）、`sort=latest|trending|featured`、`page`、`pageSize`（上限 100）；实现里强制 `t.status = 'active'`。
+
+`/api/home` 一次返回首页四个区块：`trending`（近 7 天 `tool_daily_stats` 的 `SUM(clicks*3 + views)`，空表退回 `click_count`）、`featured`（`featured=1`，按 `submitted_at DESC`，无补位）、`recent`（最新 20 条）与 `categoryCounts`（`GROUP BY category` 的真实总数）。首页不再发三次 `/api/tools` 请求。
 
 > **KV 缓存**：`CACHE` 绑定已配置，但工具列表/统计接口当前未接入缓存。早期文档写的「TTL 1 小时」尚未落地，新增缓存逻辑时再更新本节。
 
