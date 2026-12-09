@@ -23,6 +23,7 @@
 import { mkdir, writeFile, readFile } from 'node:fs/promises'
 import { resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { ProxyAgent, setGlobalDispatcher, fetch as undiciFetch } from 'undici'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const ROOT = resolve(__dirname, '..')
@@ -81,6 +82,13 @@ const TIMEOUT_MS = 12000
 const CONCURRENCY = 6
 const MIN_WORDS = 250        // 低于此视为空壳落地页
 
+// Node 内置 fetch 不读 https_proxy，直连会被本机代理隔离的站点判成不可达；
+// 取证必须与 curl / 浏览器走同一条链路，否则会误杀被代理隔离的站点。
+const PROXY_URL = process.env.https_proxy || process.env.HTTPS_PROXY || process.env.http_proxy || ''
+if (PROXY_URL) {
+  setGlobalDispatcher(new ProxyAgent(PROXY_URL))
+}
+
 // ── 基础函数 ────────────────────────────────────────────────
 const sleep = ms => new Promise(r => setTimeout(r, ms))
 
@@ -90,7 +98,7 @@ async function fetchDoc(url, timeout = TIMEOUT_MS) {
   const r = { ok: false, status: 0, text: '', error: '', finalUrl: '' }
   for (let attempt = 1; attempt <= 3; attempt++) {
     try {
-      const res = await fetch(url, { redirect: 'follow', signal: ctl.signal,
+      const res = await undiciFetch(url, { redirect: 'follow', signal: ctl.signal,
         headers: { 'User-Agent': UA, 'Accept': 'text/html,application/xhtml+xml,*/*',
           'Accept-Language': 'en-US,en;q=0.9' } })
       r.status = res.status
@@ -205,7 +213,7 @@ async function githubRepoMeta(site) {
   try {
     const headers = { 'User-Agent': 'aifindr-evidence', 'Accept': 'application/vnd.github+json' }
     if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`
-    const res = await fetch(`https://api.github.com/repos/${repo}`, { headers, signal: AbortSignal.timeout(10000) })
+    const res = await undiciFetch(`https://api.github.com/repos/${repo}`, { headers, signal: AbortSignal.timeout(10000) })
     if (res.status === 403 || res.status === 429) return { state: 'rate_limited', repo }
     if (!res.ok) return { state: 'missing', repo }
     const j = await res.json()
