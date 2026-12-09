@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T07:50:31.424Z",
+  "generatedAt": "2026-12-09T08:24:01.364Z",
   "items": [
     {
       "name": "All of Us",
@@ -72,6 +72,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/video/ugcfy-ai/",
       "pricing": "paid",
       "submitterGithub": "jacobGor123"
+    },
+    {
+      "name": "WizGenerator Story Generator",
+      "slug": "wizgenerator-story-generator-ai-writing-tool",
+      "category": "writing",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/writing/wizgenerator-story-generator-ai-writing-tool/",
+      "pricing": "free",
+      "submitterGithub": "wizgenerator"
     }
   ]
 }
