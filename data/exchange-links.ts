@@ -67,4 +67,14 @@ export const exchangeLinks: ExchangeLink[] = [
     imageHeight: 54,
     alt: 'Listed on Acid Tools',
   },
+  {
+    name: 'TinyShelf',
+    url: 'https://www.tinyshelf.co/?ref=aifindr.org',
+    type: 'image',
+    imageUrl: 'https://www.tinyshelf.co/badge/tinyshelf-badge-dark-f4d1216a.svg',
+    imageWidth: 216,
+    imageHeight: 64,
+    alt: 'Featured on TinyShelf',
+  }
+
 ]
