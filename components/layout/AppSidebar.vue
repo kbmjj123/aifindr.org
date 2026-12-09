@@ -18,7 +18,7 @@
         <div class="stat-label">Lists</div>
       </NuxtLink>
       <NuxtLink to="/contributors" class="stat-item block no-underline">
-        <div class="stat-num">{{ contributors }}+</div>
+        <div class="stat-num">{{ contributors }}</div>
         <div class="stat-label">Contributors</div>
       </NuxtLink>
     </div>
@@ -126,7 +126,6 @@ const isMobileMenuOpen = useState('mobileMenuOpen')
 const mainNav = [
   { label: 'Home', to: '/', icon: '🏠' },
   { label: 'Trending', to: '/#trending', icon: '🔥' },
-  { label: 'Featured', to: '/#featured', icon: '⭐' },
   { label: 'New', to: '/#recent', icon: '🆕' },
   { label: 'All Tools', to: '/tools', icon: '🎯' },
 ]
