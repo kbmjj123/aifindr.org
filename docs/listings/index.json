@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T08:26:08.243Z",
+  "generatedAt": "2026-12-09T08:27:12.328Z",
   "items": [
     {
       "name": "All of Us",
@@ -7,6 +7,14 @@
       "category": "image",
       "url": "https://kbmjj123.github.io/aifindr.org/listings/image/all-of-us-ai-image-generator/",
       "pricing": "freemium",
+      "submitterGithub": "jacobGor123"
+    },
+    {
+      "name": "DatePhotos AI: Profile Photos from Your Own Selfies",
+      "slug": "datephotos-ai-profile-photos-from-your-own-selfies",
+      "category": "image",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/image/datephotos-ai-profile-photos-from-your-own-selfies/",
+      "pricing": "paid",
       "submitterGithub": "jacobGor123"
     },
     {
@@ -88,6 +96,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/image/remix-the-trend-free-background-remover-ai-image-generator/",
       "pricing": "free",
       "submitterGithub": "ezcat207"
+    },
+    {
+      "name": "Turbofy",
+      "slug": "turbofy-ai-productivity-tool",
+      "category": "productivity",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/productivity/turbofy-ai-productivity-tool/",
+      "pricing": "freemium",
+      "submitterGithub": null
     },
     {
       "name": "UGCfy AI",
