@@ -26,6 +26,7 @@ const arg = (name, fallback = '') => {
 const has = name => argv.includes(`--${name}`)
 const LIMIT = Math.max(1, Number(arg('limit', '10')) || 10)
 const RECHECK_DAYS = Math.max(0, Number(arg('recheck-days', '30')) || 30)
+const ORDER = arg('order', 'asc') // asc = 先提交的优先（FIFO）；desc = 最新优先
 const DRY_RUN = has('dry-run')
 
 // ── .env 极简解析（无第三方依赖）──────────────────────────
@@ -92,6 +93,9 @@ async function fetchPending() {
     all.push(...batch)
     if (batch.length < 50 || all.length >= (data.total || 0)) break
   }
+  // 默认先提交的优先（FIFO）：按 submitted_at 升序，旧的先审
+  all.sort((a, b) => String(a.submitted_at || '').localeCompare(String(b.submitted_at || '')))
+  if (ORDER === 'desc') all.reverse()
   return all
 }
 
@@ -111,10 +115,10 @@ function runStep(label, script, args) {
     child.stdout.on('data', collect)
     child.stderr.on('data', collect)
     child.on('close', code => {
-      appendFile(LOG_FILE, `\n--- ${label} (exit ${code}) ---\n${out}\n`).then(() => done(code))
+      appendFile(LOG_FILE, `\n--- ${label} (exit ${code}) ---\n${out}\n`).then(() => done({ code, out }))
     })
     child.on('error', err => {
-      appendFile(LOG_FILE, `\n--- ${label} (error) ---\n${err.stack}\n`).then(() => done(1))
+      appendFile(LOG_FILE, `\n--- ${label} (error) ---\n${err.stack}\n`).then(() => done({ code: 1, out: err.stack }))
     })
   })
 }
@@ -135,11 +139,14 @@ let history = {}
 try { history = JSON.parse(await readFile(HISTORY_FILE, 'utf8')) } catch { /* 首次运行 */ }
 
 const cutoff = Date.now() - RECHECK_DAYS * 86400000
+const seen = new Set()
 const fresh = pending.filter(t => {
   const host = hostOf(t.website)
-  if (!host) return false
+  if (!host || seen.has(host)) return false
   const last = history[host] ? Date.parse(history[host]) : 0
-  return !last || last < cutoff
+  if (last && last >= cutoff) return false
+  seen.add(host)
+  return true
 })
 
 const targets = fresh.slice(0, LIMIT)
@@ -161,7 +168,7 @@ for (const [i, t] of targets.entries()) {
   await logLine(`${label} 开始`)
   const r = { id: t.id, name: t.name, host, website: t.website, submitted_at: t.submitted_at }
 
-  r.l1 = await runStep(`${label} L1`, 'audit-submissions.mjs', [
+  const s1 = await runStep(`${label} L1`, 'audit-submissions.mjs', [
     `--domain=${host}`,
     `--name=${t.name || ''}`,
     `--website=${t.website || ''}`,
@@ -170,12 +177,30 @@ for (const [i, t] of targets.entries()) {
     `--desc=${t.short_description || t.meta_description || ''}`,
     '--recheck',
   ])
-  r.l2 = await runStep(`${label} L2`, 'probe-evidence.mjs', [`--host=${host}`, '--recheck'])
-  r.l3 = await runStep(`${label} L3`, 'try-tool.mjs', [`--only=${host}`, '--timeout=90'])
+  const s2 = await runStep(`${label} L2`, 'probe-evidence.mjs', [`--host=${host}`, '--recheck'])
+  const s3 = await runStep(`${label} L3`, 'try-tool.mjs', [`--only=${host}`, '--timeout=90'])
+  r.l1 = s1.code; r.l2 = s2.code; r.l3 = s3.code
+
+  // 真正的判定结果（退出码 0 只代表脚本没崩，不代表通过）
+  try {
+    const tri = JSON.parse(await readFile(resolve(ROOT, 'reports/submissions-triage.json'), 'utf8'))
+    const row = (Array.isArray(tri) ? tri : tri.items || []).find(x => x.host === host)
+    r.l1verdict = row?.verdict || 'UNKNOWN'
+    r.l1reasons = row?.reasons || []
+  } catch { r.l1verdict = 'UNKNOWN' }
+  r.l2verdict = /取证：0 个站点/.test(s2.out) ? 'SKIP'
+    : /淘汰 1/.test(s2.out) ? 'REJECT'
+      : /进入 L3 1/.test(s2.out) ? 'PASS'
+        : /复核 1/.test(s2.out) ? 'MANUAL' : 'UNKNOWN'
+  try {
+    const ev = JSON.parse(await readFile(resolve(ROOT, 'reports/evidence', `${host}.json`), 'utf8'))
+    r.l3verdict = ev.verdict || 'UNKNOWN'
+    r.l3reasons = ev.reasons || []
+  } catch { r.l3verdict = 'NO_EVIDENCE' }
 
   history[host] = new Date().toISOString()
   results.push(r)
-  await logLine(`${label} 完成 L1=${r.l1} L2=${r.l2} L3=${r.l3}`)
+  await logLine(`${label} 完成 L1=${r.l1verdict} L2=${r.l2verdict} L3=${r.l3verdict}`)
 }
 
 await writeFile(HISTORY_FILE, JSON.stringify(history, null, 2))
