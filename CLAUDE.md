@@ -23,7 +23,7 @@
 | 样式 | Tailwind CSS v4，经 `@tailwindcss/postcss` 接入；**没有** `tailwind.config.ts`，主题变量在 `assets/css/main.css` |
 | 内容模块 | `@nuxt/content` 已安装，但工具数据**不**走 `queryCollection`；工具正文是 D1 `tools.body` 中的 Markdown 字符串 |
 | 渲染 | 单一 Cloudflare Worker 上的 Nitro SSR；`routeRules` 仅对 `/admin/**`、`/blog`、`/blog/*` 设 `ssr: false`；**没有** prerender / ISR / SWR 配置 |
-| 后端 | Nitro server routes：`server/routes/api/` 下约 62 个端点，与页面同属一个 Worker，不存在独立 API Worker |
+| 后端 | Nitro server routes：`server/routes/api/` 下约 63 个端点，与页面同属一个 Worker，不存在独立 API Worker |
 | 数据 | Cloudflare D1 `DB`（`aifindr-db`）、KV `CACHE`、R2 `CDN`（公开域名 `https://cdn.aifindr.org`） |
 | 部署 | `wrangler.toml`：`main = .output/server/index.mjs` + `assets = .output/public`，nitro preset `cloudflare_module`（不是 Cloudflare Pages） |
 | 定时任务 | 4 条 cron（Workers Free 上限 5），由 `server/plugins/scheduled.ts` 的 `cloudflare:scheduled` 钩子分发；三个每日批量巡检合并到 `0 3 * * *` 顺序执行并各自隔离错误 |
@@ -52,16 +52,17 @@ aifindr.org/
 │                                  useTheme、useToast、useKeyboardShortcuts
 ├── layouts/admin.vue
 ├── server/
-│   ├── routes/api/              ← 约 62 个 Nitro 端点（见 §5）
+│   ├── routes/api/              ← 约 63 个 Nitro 端点（见 §5）
 │   ├── middleware/api-logger.ts
 │   ├── plugins/scheduled.ts     ← cron 分发
 │   └── utils/                   ← env / auth / jwt / email / cron / seo / logger /
 │                                  submissionFilters / submissionLists
 ├── schema/
-│   ├── init.sql                 ← D1 建表（16 张表）
+│   ├── init.sql                 ← D1 建表（17 张表）
 │   ├── reset.sql
 │   ├── migrate-page-rank.sql
 │   ├── migrate-submission-sites-v2.sql
+│   ├── migrate-tool-daily-stats.sql ← 旧库补建 tool_daily_stats（新库 init.sql 自带）
 │   └── seed-submission-sites.sql ← 848 条外链提交平台快照（由 ETL 脚本生成）
 ├── types/tool.ts                ← 工具类型定义
 ├── types/category.ts            ← 静态分类数据
@@ -84,9 +85,9 @@ aifindr.org/
 
 ## 4. 数据层
 
-主数据在 **Cloudflare D1**，本地无 Markdown 工具库。`schema/init.sql` 定义 16 张表：
+主数据在 **Cloudflare D1**，本地无 Markdown 工具库。`schema/init.sql` 定义 17 张表：
 
-`tools`、`tool_tags`、`users`、`email_logs`、`generated_articles`、`published_links`、`posts`、`post_translations`、`custom_fields`，以及公共外链提交平台目录的 `submission_sites`、`site_categories`、`submission_lists`、`submission_list_items`、`site_relations`、`submission_list_changelog`、`submission_site_reports`。
+`tools`、`tool_daily_stats`、`tool_tags`、`users`、`email_logs`、`generated_articles`、`published_links`、`posts`、`post_translations`、`custom_fields`，以及公共外链提交平台目录的 `submission_sites`、`site_categories`、`submission_lists`、`submission_list_items`、`site_relations`、`submission_list_changelog`、`submission_site_reports`。
 
 ### 公共外链提交平台目录（与 `tools` 是两类实体）
 
@@ -109,6 +110,8 @@ aifindr.org/
 
 `tools` 关键字段：`slug`、`name`、`category`、`sub_category`、`website`、`pricing`、`price_tiers`（JSON，格式见 `PRICE_TIERS.md`）、`platforms`、`status`（`active` / `beta` / `discontinued` / `pending` / `rejected` / `needs_info`）、`short_description`、`meta_description`、`faq`（JSON）、`logo`、`screenshots`（JSON）、`body`（Markdown 正文）、`submitter_site`、`submitter_github`、`submitter_id`、`content_path`、`data_source`、`featured` / `verified` / `editor_pick`、`click_count` / `view_count`、审核字段 `reject_reason` / `reviewer_note` / `reviewed_at`。
 
+**首页数据层**：`/api/home` 一次返回 `trending` / `featured` / `recent` / `categoryCounts`，取代首页原先的三次 `/api/tools` 请求；`/api/tools?sort=...` 保留供分类页/列表页使用。Trending 按近 7 天 `tool_daily_stats` 的 `SUM(clicks*3 + views)` 排序，日表为空时退回 `click_count`；90 天前的日统计由 cron `0 3 * * *` 清理。Featured 只取 `featured=1`（无补位），按 `submitted_at DESC` 排序。`click_count` / `view_count` 仍为全时段累计值，供详情页展示。
+
 - 所有 SQL 都必须写在 `server/routes/api/` 的 Nitro handler 内，通过 `getEnv(event).DB` 取绑定
 - 图片走 R2 `CDN`，公开 URL 由 `R2_PUBLIC_URL` 提供
 - `schema/init.sql` 是表结构唯一事实来源；修改表结构时同步更新它和 `product-scope.md`
@@ -119,7 +122,7 @@ aifindr.org/
 
 | 分组 | 内容 |
 |---|---|
-| 工具 | `tools.get`、`tools/[category]/[slug].get`、`tools/search.get`、`tools/check-name.get`、`tools/links.get` |
+| 工具 | `home.get`（首页四区块聚合）、`tools.get`、`tools/[category]/[slug].get`、`tools/search.get`、`tools/check-name.get`、`tools/links.get` |
 | 提交与上传 | `submit.post`、`upload.post`、`upload/sign.post`、`admin/upload-from-url.post`、`file/[...key].get` |
 | 统计 | `stats.get`、`click/[id].post`、`view/[id].post` |
 | 认证 | `auth/github.get`、`auth/callback.get`、`auth/me.get`、`auth/dev-login.get` |
@@ -232,6 +235,7 @@ pnpm rss          # 从公开 API 重新生成 public/rss.xml 与 public/tools.r
 pnpm test         # 运行 RSS 脚本的 node:test 单元测试
 wrangler deploy   # 部署单一 Worker
 wrangler d1 execute aifindr-db --remote --file=./schema/init.sql   # 初始化/迁移 D1
+wrangler d1 execute aifindr-db --remote --file=./schema/migrate-tool-daily-stats.sql  # 旧库补建 tool_daily_stats（新库跳过）
 node scripts/build-submission-sites.mjs                            # 重建外链提交平台快照产物
 wrangler d1 execute aifindr-db --remote --file=./schema/seed-submission-sites.sql  # 导入快照（可重复执行）
 node scripts/build-rss.mjs --strict   # 拉取失败时直接退出，不保留旧 feed

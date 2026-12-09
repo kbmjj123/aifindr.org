@@ -891,9 +891,9 @@ h1.hero-title em { font-style: normal; color: var(--color-accent); }
 
 搜索框（Hero 版）：`max-width: 560px; height: 48px; font-size: 14px; border-radius: var(--radius-lg)`，含搜索图标和 `⌘K` 提示。
 
-**Trending 区**：标题 `🔥 Trending`（Syne 15px/700）+ 副标题 `Most viewed this week`（DM Mono 11px/muted）+ 工具卡片网格（桌面 4列，移动横向滚动，卡片宽 180px）
+**Trending 区**：标题 `🔥 Trending`（Syne 15px/700）+ 副标题 `Clicks and views in the last 7 days`（DM Mono 11px/muted）+ 工具卡片网格（桌面 4列，移动横向滚动，卡片宽 180px）
 
-**Featured 区**：标题 `⭐ Featured Tools` + 右侧 `Sponsored`（DM Mono 10px/muted）；桌面 2 列，移动 1 列；卡片 `border-left: 2px solid var(--color-featured-text)` + `background: linear-gradient(135deg, rgba from --color-featured-bg 0%, transparent 60%)`
+**Featured 区**：标题 `⭐ Featured Tools` + 右侧 `Handpicked`（DM Mono 10px/muted）；桌面 2 列，移动 1 列；卡片 `border-left: 2px solid var(--color-featured-text)` + `background: linear-gradient(135deg, rgba from --color-featured-bg 0%, transparent 60%)`
 
 **分类导航区**：`Browse by Category`（Syne 15px/700）；`grid grid-cols-2 lg:grid-cols-3 gap-2`；每张分类卡 `height: 64px; display: flex; align-items: center; gap: 10px`，含 emoji(18px) + 分类名(Syne 12px/600) + 数量(DM Mono 10px/muted)
 

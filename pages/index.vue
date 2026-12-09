@@ -19,7 +19,7 @@
     <div class="flex items-center justify-between mb-4">
       <div>
         <h2 class="font-sans font-bold text-[16px]" style="color: var(--color-text-primary)">🔥 Trending</h2>
-        <p class="font-body text-[12px]" style="color: var(--color-text-muted)">Most viewed this week</p>
+        <p class="font-body text-[12px]" style="color: var(--color-text-muted)">Clicks and views in the last 7 days</p>
       </div>
     </div>
     <div class="flex gap-3 overflow-x-auto pb-2 lg:grid lg:grid-cols-4 lg:gap-[10px] scrollbar-none">
@@ -31,7 +31,7 @@
   <section id="featured" class="mb-10" style="scroll-margin-top: 68px">
     <div class="flex items-center justify-between mb-4">
       <h2 class="font-sans font-bold text-[16px]" style="color: var(--color-text-primary)">⭐ Featured Tools</h2>
-      <span class="font-body text-[11px]" style="color: var(--color-text-muted)">Sponsored</span>
+      <span class="font-body text-[11px]" style="color: var(--color-text-muted)">Handpicked</span>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-2 gap-[10px]">
       <ToolCard v-for="t in featured" :key="t.slug" :tool="t" />
@@ -140,38 +140,19 @@
 
 <script setup lang="ts">
 import { CATEGORIES } from '~/types/tool'
-import type { Tool } from '~/types/tool'
+import type { HomeResponse } from '~/types/home'
 const { get } = useApi()
 
 const categories = CATEGORIES
-const catCounts = ref<Record<string, number>>({})
-console.info(catCounts)
-
-const { data: homeData, error } = await useAsyncData('home', () =>
-  Promise.all([
-    get<{ tools: Tool[] }>('/api/tools?sort=trending&pageSize=8'),
-    get<{ tools: Tool[] }>('/api/tools?sort=featured&pageSize=6'),
-    get<{ tools: Tool[] }>('/api/tools?sort=latest&pageSize=20'),
-  ]),
+const { data: homeData } = await useAsyncData('home', () =>
+  get<HomeResponse>('/api/home'),
   { default: () => null }
 )
 
-const trending = computed(() => homeData.value?.[0]?.tools ?? [])
-const featured = computed(() => homeData.value?.[1]?.tools ?? [])
-const recent = computed(() => homeData.value?.[2]?.tools ?? [])
-
-// Build category counts from loaded data
-watchEffect(() => {
-  const all = [...trending.value, ...featured.value, ...recent.value]
-  const counts: Record<string, number> = {}
-  for (const t of all) {
-    counts[t.category] = (counts[t.category] || 0) + 1
-  }
-  for (const cat of categories) {
-    if (!counts[cat.slug]) counts[cat.slug] = 0
-  }
-  catCounts.value = counts
-})
+const trending = computed(() => homeData.value?.trending ?? [])
+const featured = computed(() => homeData.value?.featured ?? [])
+const recent = computed(() => homeData.value?.recent ?? [])
+const catCounts = computed(() => homeData.value?.categoryCounts ?? {})
 
 usePageSeo({
   description: 'Find the best AI tools for any task. Open-source AI tools directory with 500+ tools across 12 categories. Submit your tool, get free backlinks.',

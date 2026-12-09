@@ -84,7 +84,7 @@ wrangler d1 execute aifindr-db --remote --file=./schema/seed-submission-sites.sq
 node scripts/build-submission-sites.mjs   # regenerate seed + cleaning report
 ```
 
-`schema/init.sql` defines 16 tables: the original 9 (`tools`, `tool_tags`, `users`, `email_logs`, `generated_articles`, `published_links`, `posts`, `post_translations`, `custom_fields`) plus 7 for the open submission-site directory (`submission_sites`, `site_categories`, `submission_lists`, `submission_list_items`, `site_relations`, `submission_list_changelog`, `submission_site_reports`). `schema/reset.sql` is for resetting a local/dev database.
+`schema/init.sql` defines 17 tables: the original 10 (`tools`, `tool_daily_stats`, `tool_tags`, `users`, `email_logs`, `generated_articles`, `published_links`, `posts`, `post_translations`, `custom_fields`) plus 7 for the open submission-site directory (`submission_sites`, `site_categories`, `submission_lists`, `submission_list_items`, `site_relations`, `submission_list_changelog`, `submission_site_reports`). `schema/reset.sql` is for resetting a local/dev database. Old databases need `schema/migrate-tool-daily-stats.sql` once before deploying `/api/home`; new databases already have the table from `init.sql`.
 
 ### Build & Deploy
 
@@ -106,7 +106,7 @@ aifindr.org/
 ├── composables/           # useApi, useAuth, useTools, usePageSeo, ...
 ├── layouts/admin.vue
 ├── server/
-│   ├── routes/api/        # ~62 Nitro endpoints
+│   ├── routes/api/        # ~63 Nitro endpoints
 │   ├── middleware/        # API logger
 │   ├── plugins/           # cron dispatcher
 │   └── utils/             # env, auth, jwt, email, cron, seo, logger,
@@ -155,7 +155,7 @@ Content for each listing is produced locally: the `aifindr-tool-intake` project 
 
 All data access goes through Nitro handlers in `server/routes/api/`, using `getEnv(event).DB`. Front-end code calls them through `composables/useApi.ts` (SSR uses `useRequestFetch` in-process to avoid Worker self-fetch; CSR uses `$fetch` with a Bearer token).
 
-Endpoint groups: tools & search, submit & upload, stats/click/view, auth, admin (review, tools, posts, users, broadcast, submission lists), blog & contributors, public submission-site directory & lists, sitemap, cron, webhooks (GitHub / Lemon Squeezy). See `api-spec.yaml` for a request/response reference, and the source files for the authoritative signatures.
+Endpoint groups: home aggregation, tools & search, submit & upload, stats/click/view, auth, admin (review, tools, posts, users, broadcast, submission lists), blog & contributors, public submission-site directory & lists, sitemap, cron, webhooks (GitHub / Lemon Squeezy). See `api-spec.yaml` for a request/response reference, and the source files for the authoritative signatures.
 
 ## RSS Feeds
 
