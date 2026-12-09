@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-09T08:24:15.615Z",
+  "generatedAt": "2026-12-09T08:26:08.243Z",
   "items": [
     {
       "name": "All of Us",
@@ -32,6 +32,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/video/genjutsu-ai-video-generator/",
       "pricing": "freemium",
       "submitterGithub": "VulcanFeynman"
+    },
+    {
+      "name": "Group Chat Name Generator",
+      "slug": "group-chat-name-generator-ai-writing-tool",
+      "category": "writing",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/writing/group-chat-name-generator-ai-writing-tool/",
+      "pricing": "free",
+      "submitterGithub": "Pipi-pixel-code"
     },
     {
       "name": "Leumos AI",
