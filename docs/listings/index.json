@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T03:44:58.174Z",
+  "generatedAt": "2026-12-10T04:13:16.584Z",
   "items": [
     {
       "name": "All of Us",
@@ -136,6 +136,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/writing/wizgenerator-story-generator-ai-writing-tool/",
       "pricing": "free",
       "submitterGithub": "wizgenerator"
+    },
+    {
+      "name": "noah",
+      "slug": "noah-ai-research-tool",
+      "category": "research",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/research/noah-ai-research-tool/",
+      "pricing": "freemium",
+      "submitterGithub": "mao-bot699"
     }
   ]
 }
