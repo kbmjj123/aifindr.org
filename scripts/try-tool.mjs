@@ -98,8 +98,72 @@ const ARTIFACT_TYPES = [/^image\/(png|jpeg|webp|gif|avif)/, /^audio\//, /^video\
 //   photogenerai  → /images/photo-generator/fusion-before...（官网营销示例图）
 // 这些 URL 命中即不认定为产物，必须按完整 URL（含 query）判断。
 const STATIC_ASSET_URL = /\/(logo|logos|brand|banner|hero|favicon|avatar|icon|sprite|placeholder|template|og[-_]?image|social[-_]?preview|before|after|sample|example|demo|screenshot|illustration|feature)[/._-]|[\/](logo|icon|favicon|avatar|og[-_]?image)[.-]|\?(url=.*\/images\/|.*(before|after|sample|example))/i
-// 真产物常见特征：blob/data、下载链接、API 路径、带随机 id 的结果 URL
-const GENERATED_URL = /^(blob:|data:)|\/(api|generate|generations|output|result|results|render|download|export|job|task|files?)\/|[?&](id|job|task|result|output)=/i
+// 营销目录段：官网示例 / 演示资源放在这些目录里，不是产物落地位置。
+// 注意 image 是产物目录（/image/9），images 才是官网图目录——两者不能合并。
+const MARKETING_PATH_SEGMENT = /^(examples?|demos?|samples?|assets?|imgs?|images|marketing|landing|templates?)$/i
+// 产物目录段：真正的生成结果落在这里
+const ARTIFACT_PATH_SEGMENT = /^(api|generate|generations|output|results?|render|download|export|job|task|files?|video|upscale|rendered|processed)$/i
+// 「产物目录 + 数字 ID」形态：Next.js 等框架用 /image/9 落地
+const ARTIFACT_ID_SEGMENT = /^(image|result|output|generated|file)$/i
+// 产物路径判定：把 URL 拆成路径段（同时解码 %2F），逐段检查。
+// blob:/data: 与带 id 参数的 URL 直接算产物（本地生成，无路径可言）。
+// 只要路径里出现营销目录段，整条路径就排除——官网示例图目录不是产物落地位置，
+// 但 /examples/video/1.mp4 这类「营销目录里套着产物词」同样不算。
+function isGeneratedPath(url) {
+  if (!url) return false
+  if (/^(blob:|data:)/i.test(url)) return true
+  if (/[?&](id|job|task|result|output)=/i.test(url)) return true
+  let decoded = url
+  // 可能多重编码（Next.js 的 ?url= 里套了 %252F），最多解三遍
+  for (let i = 0; i < 3; i++) {
+    let next
+    try { next = decodeURIComponent(decoded) } catch { break }
+    if (next === decoded) break
+    decoded = next
+  }
+  // pathname 不含 ?url=… 这类参数里的路径：Next.js 的
+  // /_next/image?url=https%3A%2F%2Fstorage.x%2Fimage%2F9 真实产物藏在参数里。
+  const parts = [decoded]
+  const qIdx = decoded.indexOf('?')
+  if (qIdx >= 0) parts.push(decoded.slice(qIdx + 1))
+  for (const part of parts) {
+    let pathname = part
+    try { pathname = new URL(part, 'https://x.invalid').pathname } catch { /* 保留原样 */ }
+    const segs = pathname.split('/').filter(Boolean)
+    if (segs.some(s => MARKETING_PATH_SEGMENT.test(s))) return false
+    for (let i = 0; i < segs.length; i++) {
+      if (ARTIFACT_PATH_SEGMENT.test(segs[i])) return true
+      if (ARTIFACT_ID_SEGMENT.test(segs[i]) && /^\d/.test(segs[i + 1] || '')) return true
+    }
+  }
+  return false
+}
+
+// 第三方「资源托管 / CDN」域名：站点把动画、图标、字体、播放器放在这里，
+// 与生成产物无关。nanoaiprompts.com 的假阳性就是 lottie.host 托管的
+// .lottie 动画（实为 zip，含 manifest.json + animations/*.json）被当成产物。
+// 这类域名既不是模型供应商，也不是生成 API，一律不参与归因。
+const THIRD_PARTY_ASSET_HOSTS = [
+  'lottie.host', 'cdn.jsdelivr.net', 'unpkg.com', 'cdnjs.cloudflare.com',
+  'fonts.gstatic.com', 'fonts.googleapis.com', 'ajax.googleapis.com',
+  'www.google-analytics.com', 'googletagmanager.com', 'google-analytics.com',
+  'posthog.com', 'sentry.io', 'hotjar.com', 'intercom.io', 'stripe.com',
+  'cloudflareinsights.com', 'clarity.ms', 'gstatic.com',
+]
+
+// 埋点 / 分析类请求：POST 存在但内容与生成无关，不能当「真实后端调用」
+const ANALYTICS_HOSTS = [
+  'posthog.com', 'posthog.io', 'segment.io', 'segment.com', 'amplitude.com',
+  'mixpanel.com', 'google-analytics.com', 'googletagmanager.com', 'hotjar.com',
+  'clarity.ms', 'sentry.io', 'intercom.io', 'plausible.io', 'matomo.cloud',
+]
+
+// 空结果信号：页面明确说没找到 / 无结果，说明这次输入没产出任何东西
+const EMPTY_RESULT_TEXT = [
+  'no results', 'no results found', 'no match', 'no matches', 'nothing found',
+  'no such', 'oops!', 'try searching for', 'no items found', '0 results',
+  'could not find', 'we couldn\'t find', 'no results for',
+]
 
 const ACTION_WORDS = [
   'generate', 'create', 'convert', 'remove', 'upscale', 'enhance', 'start',
@@ -424,7 +488,7 @@ async function persistArtifact(page, out, dir) {
     await writeFile(resolve(dir, file), got.buf)
     saved.push({ file, bytes: got.buf.length, kind: got.type || 'image', dims: `${img.w}x${img.h}`,
       source: (() => { try { return new URL(img.src).hostname } catch { return '' } })(),
-      url: img.src.slice(0, 200), attributed: GENERATED_URL.test(img.src) })
+      url: img.src.slice(0, 200), attributed: isGeneratedPath(img.src) })
   }
 
   // 音频/视频：vocalseparator 的产物就是两个 <audio>，只抓 <img> 会整个漏掉
@@ -438,7 +502,7 @@ async function persistArtifact(page, out, dir) {
     await writeFile(resolve(dir, file), got.buf)
     saved.push({ file, bytes: got.buf.length, kind: got.type || `${m.tag}/*`,
       source: (() => { try { return new URL(m.src).hostname } catch { return '' } })(),
-      url: m.src.slice(0, 200), attributed: GENERATED_URL.test(m.src) })
+      url: m.src.slice(0, 200), attributed: isGeneratedPath(m.src) })
   }
 
   if (out.resultText) {
@@ -597,6 +661,9 @@ async function tryTool(browser, target) {
           netLog.push({ url: u, method: req.method(), status: res.status(), type, size: Number(res.headers()['content-length']) || 0 })
         }
         if (collecting.on && ARTIFACT_TYPES.some(re => re.test(type)) && !STATIC_ASSET_URL.test(u)) {
+          // 第三方资源托管（CDN / 动画 / 字体等）不是生成产物，直接不收
+          const h = hostOf(u)
+          if (THIRD_PARTY_ASSET_HOSTS.some(d => h === d || h.endsWith(`.${d}`))) return
           collecting.pending.push((async () => {
             try {
               const buf = await res.body()
@@ -960,7 +1027,7 @@ async function tryTool(browser, target) {
       const file = `artifact-net-${i}.${ext === 'octet-stream' ? 'bin' : ext}`
       await writeFile(resolve(dir, file), a.buf)
       rec.observed.artifacts.push({ file, bytes: a.bytes, kind: a.type, source: hostOf(a.url),
-        url: a.url.slice(0, 200), attributed: GENERATED_URL.test(a.url) })
+        url: a.url.slice(0, 200), attributed: isGeneratedPath(a.url) })
       step(`捕获网络产物 ${fmtBytes(a.bytes)}（${a.type}）`)
     }
 
@@ -1006,10 +1073,11 @@ async function tryTool(browser, target) {
     if (rec.observed.providers_seen.length) step(`网络层检出 AI 供应商：${rec.observed.providers_seen.join(', ')}`)
 
     // ── 判定：字节 + 可归因，才配 VERIFIED ──
-    // 两次假阳性证明「有字节」远远不够：
-    //   10xhuman 的 logo、photogenerai 的营销示例图都过了 8KB 门槛。
+    // 三次假阳性证明「有字节」远远不够：
+    //   10xhuman 的 logo、photogenerai 的营销示例图都过了 8KB 门槛；
+    //   nanoaiprompts 的 lottie.host 动画（.lottie 实为 zip）被当成站外产物。
     // 现在要求产物满足至少一条归因条件：URL 命中生成特征（api/generate/blob/download…）、
-    // 来自站外 API 域名，或伴随真实模型供应商调用。纯静态文件路径不算产物。
+    // 来自真正的站外 API 域名，或伴随真实模型供应商调用。纯静态文件路径不算产物。
     if (rec.verdict === 'UNVERIFIED') {
       const bytes = rec.observed.artifacts.filter(a => a.bytes >= 8192)
       const hasBytes = bytes.length > 0
@@ -1017,18 +1085,37 @@ async function tryTool(browser, target) {
       // 同站子域（如 media.ugcfy.ai 之于 ugcfy.ai）是官网营销资产，不是站外 API——
       // ugcfy.ai 假阳性就是 media.ugcfy.ai/marketing/landing/examples-*.mp4 被当成产物。
       const sameSite = (a, b) => !!a && !!b && (a === b || a.endsWith(`.${b}`) || b.endsWith(`.${a}`))
+      // 第三方资源托管 / CDN 域名不是生成 API，即便在站外也不能归因
+      const isAssetHost = h => !!h && THIRD_PARTY_ASSET_HOSTS.some(d => h === d || h.endsWith(`.${d}`))
+      // 可归因字节三选一：
+      //   1) URL 命中生成特征（api/generate/video/blob/download…）——产物落地路径
+      //   2) 来自真正的站外 API 域名（不是 CDN、不是同站子域）
+      //   3) 同站子域但路径是产物目录（storage.*/video/…）——videoupscaler 属于这类
+      // 同站子域的营销资产（media.ugcfy.ai/marketing/landing/examples-*.mp4）不算产物，
+      // 那条被 STATIC_ASSET_URL 与本处的 MARKETING_PATH_SEGMENT 双重排除。
       const attributableBytes = bytes.filter(a =>
-        a.attributed === true || (a.source && !sameSite(a.source, host) && !sameSite(a.source, rec.observed.final_host))
+        a.attributed === true
+        || (a.source && !isAssetHost(a.source)
+          && (!sameSite(a.source, host) && !sameSite(a.source, rec.observed.final_host)))
       )
-      const postCall = newCalls.some(n => n.method !== 'GET' && (n.type.startsWith('application/json') || ARTIFACT_TYPES.some(re => re.test(n.type))))
+      // 埋点 / 分析类 POST 不算「真实后端调用」：它们内容与生成无关
+      const isAnalytics = h => !!h && ANALYTICS_HOSTS.some(d => h === d || h.endsWith(`.${d}`))
+      const postCall = newCalls.some(n => n.method !== 'GET' && !isAnalytics(hostOf(n.url))
+        && (n.type.startsWith('application/json') || ARTIFACT_TYPES.some(re => re.test(n.type))))
       const called = postCall || rec.observed.providers_seen.length > 0
+      // 空结果守卫：页面明说「没有结果」时，本次输入没产出任何东西，
+      // 不能因为站点加载了第三方资源就判 VERIFIED（nanoaiprompts 就是这种）
+      const emptyResult = !!(result?.resultText && EMPTY_RESULT_TEXT.some(p => result.resultText.toLowerCase().includes(p)))
       // 登录墙守卫：点击后跳到 sign-in / 注册墙时不允许 VERIFIED（10xhuman 就是登录页）
       const signInWall = await page.evaluate(() => {
         const t = (document.body.innerText || '').toLowerCase()
         return /sign in to continue|enter your email and password|continue with google|log in to continue/.test(t)
           || !!document.querySelector('input[type=password]')
       }).catch(() => false)
-      if (signInWall && !attributableBytes.length) {
+      if (emptyResult) {
+        rec.verdict = 'UNVERIFIED'
+        rec.reasons.push('页面明确返回空结果（无匹配内容），本次输入未产出任何生成物')
+      } else if (signInWall && !attributableBytes.length) {
         rec.verdict = 'BLOCKED_LOGIN'
         rec.reasons.push('执行后进入登录墙，未产出可归因结果')
       } else if ((attributableBytes.length > 0 || hasDownloadLink) && !signInWall) {

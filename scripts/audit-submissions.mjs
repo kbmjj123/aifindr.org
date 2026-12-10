@@ -25,6 +25,7 @@
 import { mkdir, writeFile, readFile } from 'node:fs/promises'
 import { resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { ProxyAgent, setGlobalDispatcher, fetch as undiciFetch } from 'undici'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const ROOT = resolve(__dirname, '..')
@@ -60,6 +61,13 @@ const UA = 'Mozilla/5.0 (compatible; aifindr-auditor/1.0; +https://aifindr.org)'
 const TIMEOUT_MS = 9000
 const CONCURRENCY = 8
 
+// Node 内置 fetch（undici）不读 https_proxy，直连会被本机代理隔离的站点判成「不可达」。
+// 探测请求必须与 curl 走同一条链路，否则 L1 会系统性误杀被代理隔离的站点。
+const PROXY_URL = process.env.https_proxy || process.env.HTTPS_PROXY || process.env.http_proxy || ''
+if (PROXY_URL) {
+  setGlobalDispatcher(new ProxyAgent(PROXY_URL))
+}
+
 // ── 基础函数 ────────────────────────────────────────────────
 const sleep = ms => new Promise(r => setTimeout(r, ms))
 const unquote = s => String(s).trim().replace(/^["'](.*)["']$/, '$1')
@@ -72,7 +80,8 @@ async function fetchWithTimeout(url, init = {}) {
   const ctl = new AbortController()
   const timer = setTimeout(() => ctl.abort(), init.timeout ?? TIMEOUT_MS)
   try {
-    return await fetch(url, { ...init, redirect: 'follow', signal: ctl.signal,
+    // 用 undici 的 fetch：它共享上面的全局 dispatcher，代理才会生效
+    return await undiciFetch(url, { ...init, redirect: 'follow', signal: ctl.signal,
       headers: { 'User-Agent': UA, 'Accept': '*/*', ...(init.headers || {}) } })
   } finally { clearTimeout(timer) }
 }
