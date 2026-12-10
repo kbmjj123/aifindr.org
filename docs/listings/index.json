@@ -1,6 +1,14 @@
 {
-  "generatedAt": "2026-12-09T08:27:12.328Z",
+  "generatedAt": "2026-12-10T04:13:31.130Z",
   "items": [
+    {
+      "name": "AI Video Toolkit",
+      "slug": "ai-video-toolkit",
+      "category": "video",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/video/ai-video-toolkit/",
+      "pricing": "free",
+      "submitterGithub": "yangpeng007x-afk"
+    },
     {
       "name": "All of Us",
       "slug": "all-of-us-ai-image-generator",
@@ -8,6 +16,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/image/all-of-us-ai-image-generator/",
       "pricing": "freemium",
       "submitterGithub": "jacobGor123"
+    },
+    {
+      "name": "Craqly",
+      "slug": "craqly-ai-productivity-tool",
+      "category": "productivity",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/productivity/craqly-ai-productivity-tool/",
+      "pricing": "free",
+      "submitterGithub": "fyrosofttech"
     },
     {
       "name": "DatePhotos AI: Profile Photos from Your Own Selfies",
@@ -50,6 +66,14 @@
       "submitterGithub": "Pipi-pixel-code"
     },
     {
+      "name": "LastRound AI",
+      "slug": "lastround-ai",
+      "category": "productivity",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/productivity/lastround-ai/",
+      "pricing": "paid",
+      "submitterGithub": "fyrosofttech"
+    },
+    {
       "name": "Leumos AI",
       "slug": "leumos-ai",
       "category": "video",
@@ -80,6 +104,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/productivity/memfect-ai-productivity-tool/",
       "pricing": "free",
       "submitterGithub": "fastproductsofficial"
+    },
+    {
+      "name": "NanoAIPrompts — AI Image Prompt Library",
+      "slug": "nanoaiprompts-ai-image-prompt-library",
+      "category": "image",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/image/nanoaiprompts-ai-image-prompt-library/",
+      "pricing": "free",
+      "submitterGithub": "rizwan365abdullah-star"
     },
     {
       "name": "ProfessionalHeadshot.io: Work-Ready Portraits from Selfies",
@@ -114,12 +146,28 @@
       "submitterGithub": "jacobGor123"
     },
     {
+      "name": "UseWok",
+      "slug": "usewok-ai-marketing-tool",
+      "category": "marketing",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/marketing/usewok-ai-marketing-tool/",
+      "pricing": "paid",
+      "submitterGithub": "UseWok"
+    },
+    {
       "name": "WizGenerator Story Generator",
       "slug": "wizgenerator-story-generator-ai-writing-tool",
       "category": "writing",
       "url": "https://kbmjj123.github.io/aifindr.org/listings/writing/wizgenerator-story-generator-ai-writing-tool/",
       "pricing": "free",
       "submitterGithub": "wizgenerator"
+    },
+    {
+      "name": "noah",
+      "slug": "noah-ai-research-tool",
+      "category": "research",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/research/noah-ai-research-tool/",
+      "pricing": "freemium",
+      "submitterGithub": "mao-bot699"
     }
   ]
 }
