@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T04:13:16.584Z",
+  "generatedAt": "2026-12-10T04:13:21.140Z",
   "items": [
     {
       "name": "All of Us",
@@ -8,6 +8,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/image/all-of-us-ai-image-generator/",
       "pricing": "freemium",
       "submitterGithub": "jacobGor123"
+    },
+    {
+      "name": "Craqly",
+      "slug": "craqly-ai-productivity-tool",
+      "category": "productivity",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/productivity/craqly-ai-productivity-tool/",
+      "pricing": "free",
+      "submitterGithub": "fyrosofttech"
     },
     {
       "name": "DatePhotos AI: Profile Photos from Your Own Selfies",
