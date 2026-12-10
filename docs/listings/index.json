@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T03:44:50.805Z",
+  "generatedAt": "2026-12-10T03:44:55.301Z",
   "items": [
     {
       "name": "All of Us",
@@ -80,6 +80,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/productivity/memfect-ai-productivity-tool/",
       "pricing": "free",
       "submitterGithub": "fastproductsofficial"
+    },
+    {
+      "name": "NanoAIPrompts — AI Image Prompt Library",
+      "slug": "nanoaiprompts-ai-image-prompt-library",
+      "category": "image",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/image/nanoaiprompts-ai-image-prompt-library/",
+      "pricing": "free",
+      "submitterGithub": "rizwan365abdullah-star"
     },
     {
       "name": "ProfessionalHeadshot.io: Work-Ready Portraits from Selfies",
