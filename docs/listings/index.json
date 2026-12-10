@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T04:13:21.140Z",
+  "generatedAt": "2026-12-10T04:13:26.253Z",
   "items": [
     {
       "name": "All of Us",
@@ -56,6 +56,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/writing/group-chat-name-generator-ai-writing-tool/",
       "pricing": "free",
       "submitterGithub": "Pipi-pixel-code"
+    },
+    {
+      "name": "LastRound AI",
+      "slug": "lastround-ai",
+      "category": "productivity",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/productivity/lastround-ai/",
+      "pricing": "paid",
+      "submitterGithub": "fyrosofttech"
     },
     {
       "name": "Leumos AI",
