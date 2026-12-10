@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-10T03:44:46.090Z",
+  "generatedAt": "2026-12-10T03:44:50.805Z",
   "items": [
     {
       "name": "All of Us",
@@ -112,6 +112,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/video/ugcfy-ai/",
       "pricing": "paid",
       "submitterGithub": "jacobGor123"
+    },
+    {
+      "name": "UseWok",
+      "slug": "usewok-ai-marketing-tool",
+      "category": "marketing",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/marketing/usewok-ai-marketing-tool/",
+      "pricing": "paid",
+      "submitterGithub": "UseWok"
     },
     {
       "name": "WizGenerator Story Generator",
