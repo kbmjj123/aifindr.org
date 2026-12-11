@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T08:01:59.480Z",
+  "generatedAt": "2026-12-11T08:02:03.331Z",
   "items": [
     {
       "name": "AI Video Toolkit",
@@ -240,6 +240,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/writing/wizgenerator-story-generator-ai-writing-tool/",
       "pricing": "free",
       "submitterGithub": "wizgenerator"
+    },
+    {
+      "name": "baclcalculator",
+      "slug": "baclcalculator-ai-data-tool",
+      "category": "data",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/data/baclcalculator-ai-data-tool/",
+      "pricing": "free",
+      "submitterGithub": "baclcalculator"
     },
     {
       "name": "noah",
