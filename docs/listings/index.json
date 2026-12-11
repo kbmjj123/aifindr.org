@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T08:01:43.913Z",
+  "generatedAt": "2026-12-11T08:01:47.989Z",
   "items": [
     {
       "name": "AI Video Toolkit",
@@ -200,6 +200,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/video/videoeditor-ai/",
       "pricing": "freemium",
       "submitterGithub": null
+    },
+    {
+      "name": "Web2MD",
+      "slug": "web2md-ai-tool",
+      "category": "other",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/other/web2md-ai-tool/",
+      "pricing": "freemium",
+      "submitterGithub": "io-oi-ai"
     },
     {
       "name": "WizGenerator Story Generator",
