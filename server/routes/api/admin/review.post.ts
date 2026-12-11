@@ -69,6 +69,8 @@ export default defineEventHandler(async (event) => {
   let submitterId = tool.submitter_id as number | null
   const submitterGithub = String(tool.submitter_github || '')
 
+  // 记录解析到的提交者用户 id，用于判断「自提交」（提交者即当前审批管理员）
+  let submitterUserId: number | null = submitterId
   let submitterEmail: string | null = null
   if (submitterId) {
     const user = await env.DB.prepare('SELECT * FROM users WHERE id = ?').bind(submitterId).first<UserRecord>()
@@ -77,6 +79,7 @@ export default defineEventHandler(async (event) => {
   if (!submitterEmail && submitterGithub) {
     const ghUser = await env.DB.prepare('SELECT * FROM users WHERE username = ?').bind(submitterGithub).first<UserRecord>()
     submitterEmail = getNotifyEmail(ghUser)
+    if (ghUser) submitterUserId = ghUser.id
   }
 
   // PR 作者归属：工具只有 submitter_github、没有 submitter_id 时，按 username 关联已有账号。
@@ -87,10 +90,14 @@ export default defineEventHandler(async (event) => {
     if (matched) {
       await env.DB.prepare('UPDATE tools SET submitter_id = ? WHERE id = ?').bind(matched.id, toolId).run()
       submitterId = matched.id   // F-02 排除当前提交者时使用关联后的 id
+      submitterUserId = matched.id
       const linkedUser = await env.DB.prepare('SELECT * FROM users WHERE id = ?').bind(matched.id).first<UserRecord>()
       if (!submitterEmail) submitterEmail = getNotifyEmail(linkedUser)
     }
   }
+
+  // 自提交静默：提交者就是审批管理员时，不发 B-03 批准通知（但仍生成收录页、发 F-02、ping 搜索引擎）
+  const selfSubmitted = submitterUserId !== null && submitterUserId === admin.sub
 
   // 生成 GitHub Pages 收录页并回写路径（与是否有邮箱无关；失败不影响审核）
   let listing: ListingPageResult | null = null
@@ -118,7 +125,8 @@ export default defineEventHandler(async (event) => {
       const githubUrl = listing?.url || pagesListingUrl(env, toolCategory, toolSlug)
       const githubSourceUrl = `https://github.com/kbmjj123/aifindr.org/blob/main/${listing?.path || `docs/listings/${toolCategory}/${toolSlug}.md`}`
 
-      void sendEmail(env, {
+      // 自提交静默：审批管理员就是提交者时，不发 B-03（收录页/F-02/搜索引擎通知照常）
+      if (!selfSubmitted) void sendEmail(env, {
         to: submitterEmail,
         sceneId: 'B-03',
         subject: `[aifindr] Your tool "${toolName}" has been approved!`,
@@ -140,14 +148,15 @@ export default defineEventHandler(async (event) => {
       const toolPageUrl = siteUrl(env, `/tools/${toolCategory}/${toolSlug}`)
       void notifySearchEngines(env, toolPageUrl)
 
-      // F-02: Notify category submitters
+      // F-02: Notify category submitters (exclude the admin doing the review)
       const { results: categorySubmitters } = await env.DB.prepare(`
         SELECT DISTINCT u.id AS submitter_id, u.*
         FROM tools t JOIN users u ON u.id = t.submitter_id
         WHERE t.category = ? AND t.status = 'active'
           AND t.submitter_id IS NOT NULL AND t.submitter_id != ?
+          AND u.id != ?
           AND u.email_notify = 1 AND u.unsubscribed_at IS NULL
-      `).bind(toolCategory, submitterId || 0).all<UserRecord>()
+      `).bind(toolCategory, submitterId || 0, admin.sub).all<UserRecord>()
 
       const notified = new Set<number>()
       for (const catUser of categorySubmitters) {
