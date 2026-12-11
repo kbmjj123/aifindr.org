@@ -1,6 +1,14 @@
 {
-  "generatedAt": "2026-12-11T08:02:30.554Z",
+  "generatedAt": "2026-12-11T08:02:34.628Z",
   "items": [
+    {
+      "name": "AI Texture",
+      "slug": "ai-texture",
+      "category": "image",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/image/ai-texture/",
+      "pricing": "freemium",
+      "submitterGithub": "chenxingyuoo"
+    },
     {
       "name": "AI Video Toolkit",
       "slug": "ai-video-toolkit",
