@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T08:01:40.000Z",
+  "generatedAt": "2026-12-11T08:01:43.913Z",
   "items": [
     {
       "name": "AI Video Toolkit",
@@ -160,6 +160,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/video/song-in-frames-ai-video-generator/",
       "pricing": "paid",
       "submitterGithub": null
+    },
+    {
+      "name": "Stand Atlas - JoJo Stand Creator",
+      "slug": "stand-atlas-jojo-stand-creator-ai-image-generator",
+      "category": "image",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/image/stand-atlas-jojo-stand-creator-ai-image-generator/",
+      "pricing": "paid",
+      "submitterGithub": "connesnet08-ui"
     },
     {
       "name": "Turbofy",
