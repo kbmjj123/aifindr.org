@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T08:02:26.706Z",
+  "generatedAt": "2026-12-11T08:02:30.554Z",
   "items": [
     {
       "name": "AI Video Toolkit",
@@ -48,6 +48,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/image/datephotos-ai-profile-photos-from-your-own-selfies/",
       "pricing": "paid",
       "submitterGithub": "jacobGor123"
+    },
+    {
+      "name": "EditLoop",
+      "slug": "editloop-ai-image-generator",
+      "category": "image",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/image/editloop-ai-image-generator/",
+      "pricing": "freemium",
+      "submitterGithub": "Fengql95"
     },
     {
       "name": "EveryGen AI",
