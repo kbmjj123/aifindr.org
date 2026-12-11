@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T08:01:47.989Z",
+  "generatedAt": "2026-12-11T08:01:51.829Z",
   "items": [
     {
       "name": "AI Video Toolkit",
@@ -80,6 +80,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/writing/group-chat-name-generator-ai-writing-tool/",
       "pricing": "free",
       "submitterGithub": "Pipi-pixel-code"
+    },
+    {
+      "name": "Inplain",
+      "slug": "inplain",
+      "category": "productivity",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/productivity/inplain/",
+      "pricing": "freemium",
+      "submitterGithub": "io-oi-ai"
     },
     {
       "name": "LastRound AI",
