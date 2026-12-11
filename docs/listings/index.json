@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T08:01:55.617Z",
+  "generatedAt": "2026-12-11T08:01:59.480Z",
   "items": [
     {
       "name": "AI Video Toolkit",
@@ -104,6 +104,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/productivity/lastround-ai/",
       "pricing": "paid",
       "submitterGithub": "fyrosofttech"
+    },
+    {
+      "name": "Ledgo CRM",
+      "slug": "ledgo-crm-ai-business-tool",
+      "category": "business",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/business/ledgo-crm-ai-business-tool/",
+      "pricing": "paid",
+      "submitterGithub": "ledgocrm-web"
     },
     {
       "name": "Leumos AI",
