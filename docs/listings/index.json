@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T10:11:12.295Z",
+  "generatedAt": "2026-12-11T10:11:16.442Z",
   "items": [
     {
       "name": "AI Texture",
@@ -192,6 +192,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/productivity/mcp360-ai-productivity-tool/",
       "pricing": "free",
       "submitterGithub": "pixelpushlab"
+    },
+    {
+      "name": "Magi-2 Video",
+      "slug": "magi-2-video-ai-video-generator",
+      "category": "video",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/video/magi-2-video-ai-video-generator/",
+      "pricing": "freemium",
+      "submitterGithub": null
     },
     {
       "name": "Memfect",
