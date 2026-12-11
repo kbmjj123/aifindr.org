@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-11T08:02:07.452Z",
+  "generatedAt": "2026-12-11T08:02:11.468Z",
   "items": [
     {
       "name": "AI Video Toolkit",
@@ -184,6 +184,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/audio/seed-audio-1-5-ai-audio-tool/",
       "pricing": "freemium",
       "submitterGithub": null
+    },
+    {
+      "name": "SkillHubs",
+      "slug": "skillhubs-ai-productivity-tool",
+      "category": "productivity",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/productivity/skillhubs-ai-productivity-tool/",
+      "pricing": "freemium",
+      "submitterGithub": "io-oi-ai"
     },
     {
       "name": "Song in Frames",
