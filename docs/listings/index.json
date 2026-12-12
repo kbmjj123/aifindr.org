@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T16:58:34.568Z",
+  "generatedAt": "2026-12-12T16:58:38.253Z",
   "items": [
     {
       "name": "AI Texture",
@@ -160,6 +160,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/productivity/inplain/",
       "pricing": "freemium",
       "submitterGithub": "io-oi-ai"
+    },
+    {
+      "name": "JevModel",
+      "slug": "jevmodel-ai-coding-tool",
+      "category": "code",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/code/jevmodel-ai-coding-tool/",
+      "pricing": "freemium",
+      "submitterGithub": "dragongCode"
     },
     {
       "name": "LastRound AI",
