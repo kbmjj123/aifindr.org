@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T17:47:01.548Z",
+  "generatedAt": "2026-12-12T17:47:05.475Z",
   "items": [
     {
       "name": "AI Texture",
@@ -304,6 +304,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/image/nanoaiprompts-ai-image-prompt-library/",
       "pricing": "free",
       "submitterGithub": "rizwan365abdullah-star"
+    },
+    {
+      "name": "Ozil Goal AI",
+      "slug": "ozil-goal-ai",
+      "category": "video",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/video/ozil-goal-ai/",
+      "pricing": "paid",
+      "submitterGithub": "dspwell"
     },
     {
       "name": "PetPicto",
