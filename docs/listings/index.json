@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T17:47:19.125Z",
+  "generatedAt": "2026-12-12T17:47:23.336Z",
   "items": [
     {
       "name": "AI Texture",
@@ -536,6 +536,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/video/uptown-funk-ai-video/",
       "pricing": "paid",
       "submitterGithub": "dspwell"
+    },
+    {
+      "name": "UsageAtlas",
+      "slug": "usageatlas-ai-coding-tool",
+      "category": "code",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/code/usageatlas-ai-coding-tool/",
+      "pricing": "free",
+      "submitterGithub": "charanko67"
     },
     {
       "name": "UseWok",
