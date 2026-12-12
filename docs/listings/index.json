@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T17:46:16.898Z",
+  "generatedAt": "2026-12-12T17:46:21.086Z",
   "items": [
     {
       "name": "AI Texture",
@@ -344,6 +344,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/video/removewatermarkvideo-ai-video-generator/",
       "pricing": "freemium",
       "submitterGithub": "dspwell888"
+    },
+    {
+      "name": "SayItVid",
+      "slug": "sayitvid-ai-learning-tool",
+      "category": "education",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/education/sayitvid-ai-learning-tool/",
+      "pricing": "free",
+      "submitterGithub": "sayitvid"
     },
     {
       "name": "Seed Audio 1.5",
