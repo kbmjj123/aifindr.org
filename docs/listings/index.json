@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T17:46:49.181Z",
+  "generatedAt": "2026-12-12T17:46:52.924Z",
   "items": [
     {
       "name": "AI Texture",
@@ -496,6 +496,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/marketing/usewok-ai-marketing-tool/",
       "pricing": "paid",
       "submitterGithub": "UseWok"
+    },
+    {
+      "name": "Video Object Remover",
+      "slug": "video-object-remover-ai-video-generator",
+      "category": "video",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/video/video-object-remover-ai-video-generator/",
+      "pricing": "freemium",
+      "submitterGithub": "luffy2023100"
     },
     {
       "name": "VideoEditor AI",
