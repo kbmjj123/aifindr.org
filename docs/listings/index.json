@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T17:46:52.924Z",
+  "generatedAt": "2026-12-12T17:46:56.721Z",
   "items": [
     {
       "name": "AI Texture",
@@ -416,6 +416,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/video/song-in-frames-ai-video-generator/",
       "pricing": "paid",
       "submitterGithub": null
+    },
+    {
+      "name": "SpriteGen",
+      "slug": "spritegen-ai-image-generator",
+      "category": "image",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/image/spritegen-ai-image-generator/",
+      "pricing": "freemium",
+      "submitterGithub": "qq919006380"
     },
     {
       "name": "Stand Atlas - JoJo Stand Creator",
