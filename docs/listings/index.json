@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T17:47:23.336Z",
+  "generatedAt": "2026-12-12T17:47:27.011Z",
   "items": [
     {
       "name": "AI Texture",
@@ -608,6 +608,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/data/xtikapi-ai-data-tool/",
       "pricing": "paid",
       "submitterGithub": "dspwell888"
+    },
+    {
+      "name": "Zoivu",
+      "slug": "zoivu-ai-image-generator",
+      "category": "image",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/image/zoivu-ai-image-generator/",
+      "pricing": "freemium",
+      "submitterGithub": "Bingo117-ai"
     },
     {
       "name": "baclcalculator",
