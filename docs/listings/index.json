@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T17:46:21.086Z",
+  "generatedAt": "2026-12-12T17:46:25.124Z",
   "items": [
     {
       "name": "AI Texture",
@@ -208,6 +208,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/productivity/linkly-ai/",
       "pricing": "freemium",
       "submitterGithub": "playzuu2026-create"
+    },
+    {
+      "name": "Live Face Swap",
+      "slug": "live-face-swap-ai-video-generator",
+      "category": "video",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/video/live-face-swap-ai-video-generator/",
+      "pricing": "freemium",
+      "submitterGithub": "aloow"
     },
     {
       "name": "LiveFaceSwap Pro",
