@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T16:57:44.780Z",
+  "generatedAt": "2026-12-12T16:57:48.599Z",
   "items": [
     {
       "name": "AI Texture",
@@ -272,6 +272,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/video/rap-video-generator-ai-video-generator/",
       "pricing": "freemium",
       "submitterGithub": "dspwell888"
+    },
+    {
+      "name": "RapKit",
+      "slug": "rapkit-ai-audio-tool",
+      "category": "audio",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/audio/rapkit-ai-audio-tool/",
+      "pricing": "freemium",
+      "submitterGithub": "yzyx567"
     },
     {
       "name": "Remix the Trend Free Background Remover",
