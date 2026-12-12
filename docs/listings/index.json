@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T17:46:37.793Z",
+  "generatedAt": "2026-12-12T17:46:42.523Z",
   "items": [
     {
       "name": "AI Texture",
@@ -56,6 +56,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/productivity/craqly-ai-productivity-tool/",
       "pricing": "free",
       "submitterGithub": "fyrosofttech"
+    },
+    {
+      "name": "Cyanvid",
+      "slug": "cyanvid-ai-video-generator",
+      "category": "video",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/video/cyanvid-ai-video-generator/",
+      "pricing": "freemium",
+      "submitterGithub": "kbwzy"
     },
     {
       "name": "DatePhotos AI: Profile Photos from Your Own Selfies",
