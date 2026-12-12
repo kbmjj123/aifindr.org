@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T17:47:15.528Z",
+  "generatedAt": "2026-12-12T17:47:19.125Z",
   "items": [
     {
       "name": "AI Texture",
@@ -144,6 +144,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/video/genjutsu-ai-video-generator/",
       "pricing": "freemium",
       "submitterGithub": "VulcanFeynman"
+    },
+    {
+      "name": "Genjutsu AI",
+      "slug": "genjutsu-ai",
+      "category": "video",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/video/genjutsu-ai/",
+      "pricing": "freemium",
+      "submitterGithub": "harrisliu525"
     },
     {
       "name": "Group Chat Name Generator",
