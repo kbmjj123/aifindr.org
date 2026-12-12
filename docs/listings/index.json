@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T17:46:30.128Z",
+  "generatedAt": "2026-12-12T17:46:33.792Z",
   "items": [
     {
       "name": "AI Texture",
@@ -176,6 +176,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/productivity/lastround-ai/",
       "pricing": "paid",
       "submitterGithub": "fyrosofttech"
+    },
+    {
+      "name": "LayerGrab",
+      "slug": "layergrab-ai-image-generator",
+      "category": "image",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/image/layergrab-ai-image-generator/",
+      "pricing": "freemium",
+      "submitterGithub": "stimQQ"
     },
     {
       "name": "Learn Arduino",
