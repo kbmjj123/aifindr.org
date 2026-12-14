@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T02:28:53.723Z",
+  "generatedAt": "2026-12-14T02:28:57.788Z",
   "items": [
     {
       "name": "AI Texture",
@@ -648,6 +648,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/image/zoivu-ai-image-generator/",
       "pricing": "freemium",
       "submitterGithub": "Bingo117-ai"
+    },
+    {
+      "name": "askwords.ai",
+      "slug": "askwords-ai",
+      "category": "marketing",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/marketing/askwords-ai/",
+      "pricing": "freemium",
+      "submitterGithub": "talccc-ui"
     },
     {
       "name": "baclcalculator",
