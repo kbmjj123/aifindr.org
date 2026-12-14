@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T02:29:30.302Z",
+  "generatedAt": "2026-12-14T02:29:34.668Z",
   "items": [
     {
       "name": "AI Texture",
@@ -552,6 +552,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/image/stand-atlas-jojo-stand-creator-ai-image-generator/",
       "pricing": "paid",
       "submitterGithub": "connesnet08-ui"
+    },
+    {
+      "name": "StocksBrew",
+      "slug": "stocksbrew-ai-business-tool",
+      "category": "business",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/business/stocksbrew-ai-business-tool/",
+      "pricing": "freemium",
+      "submitterGithub": "TarunTomar122"
     },
     {
       "name": "TakeWeave",
