@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T02:29:19.051Z",
+  "generatedAt": "2026-12-14T02:29:23.315Z",
   "items": [
     {
       "name": "AI Texture",
@@ -368,6 +368,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/image/nanoaiprompts-ai-image-prompt-library/",
       "pricing": "free",
       "submitterGithub": "rizwan365abdullah-star"
+    },
+    {
+      "name": "OpenFate",
+      "slug": "openfate-ai-data-tool",
+      "category": "data",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/data/openfate-ai-data-tool/",
+      "pricing": "freemium",
+      "submitterGithub": "openfate-ai"
     },
     {
       "name": "Ozil Goal AI",
