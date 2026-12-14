@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T02:29:09.729Z",
+  "generatedAt": "2026-12-14T02:29:14.451Z",
   "items": [
     {
       "name": "AI Texture",
@@ -120,6 +120,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/video/everygen-ai/",
       "pricing": "freemium",
       "submitterGithub": "VulcanFeynman"
+    },
+    {
+      "name": "Face Swap AI",
+      "slug": "face-swap-ai",
+      "category": "image",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/image/face-swap-ai/",
+      "pricing": "free",
+      "submitterGithub": "FaceSwapAI2"
     },
     {
       "name": "FaceBlur",
