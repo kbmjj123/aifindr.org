@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T02:28:29.510Z",
+  "generatedAt": "2026-12-14T02:28:33.758Z",
   "items": [
     {
       "name": "AI Texture",
@@ -432,6 +432,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/video/removewatermarkvideo-ai-video-generator/",
       "pricing": "freemium",
       "submitterGithub": "dspwell888"
+    },
+    {
+      "name": "Resume Claim Guard",
+      "slug": "resume-claim-guard",
+      "category": "code",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/code/resume-claim-guard/",
+      "pricing": "free",
+      "submitterGithub": "korey2028-prog"
     },
     {
       "name": "SayItVid",
