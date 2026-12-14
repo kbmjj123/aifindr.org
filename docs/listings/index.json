@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T02:29:00.658Z",
+  "generatedAt": "2026-12-14T02:29:04.994Z",
   "items": [
     {
       "name": "AI Texture",
@@ -48,6 +48,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/video/barz-studio-ai-video-generator/",
       "pricing": "freemium",
       "submitterGithub": "kbwzy"
+    },
+    {
+      "name": "Broccoli AI GEO",
+      "slug": "broccoli-ai-geo",
+      "category": "marketing",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/marketing/broccoli-ai-geo/",
+      "pricing": "freemium",
+      "submitterGithub": "AGLcaicai"
     },
     {
       "name": "Bulin 47 AI",
