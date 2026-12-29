@@ -4,11 +4,30 @@ description: "Design app screenshots for the App Store and Google Play in your b
 permalink: /listings/image/appscreenshots-ai-image-generator/
 ---
 
+<img src="https://cdn.aifindr.org/tools/1798519272258-5om0m665.png" alt="AppScreenshots" width="96" />
+
 # AppScreenshots
 
-Category: image
-Pricing: freemium
+> Design app screenshots for the App Store and Google Play in your browser.
 
-[Visit website](<https://appscreenshots.net/>) — listed on [aifindr.org](https://aifindr.org).
+## Overview
 
-Submitted by [horace68](https://appscreenshots.net/) — discovered and contributed to aifindr.org.
+AppScreenshots generates App Store and Google Play screenshot sets in the browser: device mockups for iOS and Android, your own text and images, size presets for each store requirement, and PNG export.
+
+## Details
+
+| | |
+| --- | --- |
+| Category | image |
+| Pricing | freemium |
+| Website | [appscreenshots.net](<https://appscreenshots.net/>) |
+
+## Screenshots
+
+![AppScreenshots screenshot](https://cdn.aifindr.org/tools/1798519276481-xi4qo0xa.png)
+
+---
+
+Submitted by [horace68](https://appscreenshots.net/) — discovered and contributed to [aifindr.org](https://aifindr.org).
+
+[View full listing on aifindr.org](https://aifindr.org/tools/image/appscreenshots-ai-image-generator) · [Browse all listings](https://kbmjj123.github.io/aifindr.org/)
