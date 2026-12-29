@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T04:33:43.008Z",
+  "generatedAt": "2026-12-29T04:33:54.378Z",
   "items": [
     {
       "name": "AEGIS",
@@ -40,6 +40,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/code/ax-engine-sglang-ai-coding-tool/",
       "pricing": "free",
       "submitterGithub": "Pzalms"
+    },
+    {
+      "name": "Aimusicgen",
+      "slug": "aimusicgen",
+      "category": "audio",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/audio/aimusicgen/",
+      "pricing": "freemium",
+      "submitterGithub": "chichi1230"
     },
     {
       "name": "All of Us",
