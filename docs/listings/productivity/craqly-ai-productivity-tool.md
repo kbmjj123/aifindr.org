@@ -1,14 +1,30 @@
 ---
 title: "Craqly"
-description: "Real-time AI work assistant for meetings, sales calls, and interviews"
+description: "AI work assistant for real-time meeting, sales, and interview support"
 permalink: /listings/productivity/craqly-ai-productivity-tool/
 ---
 
+<img src="https://cdn.aifindr.org/tools/craqly/logo.png" alt="Craqly" width="96" />
+
 # Craqly
 
-Category: productivity
-Pricing: free
+> AI work assistant for real-time meeting, sales, and interview support
 
-[Visit website](<https://craqly.com>) — listed on [aifindr.org](https://aifindr.org).
+## Details
 
-Submitted by [fyrosofttech](https://fyrosofttech.com) — discovered and contributed to aifindr.org.
+| | |
+| --- | --- |
+| Category | productivity |
+| Pricing | free |
+| Platforms | web, desktop |
+| Website | [craqly.com](<https://craqly.com>) |
+
+## Screenshots
+
+![Craqly screenshot](https://cdn.aifindr.org/tools/1795660377896-j9ymyfuw.png)
+
+---
+
+Submitted by [fyrosofttech](https://fyrosofttech.com) — discovered and contributed to [aifindr.org](https://aifindr.org).
+
+[View full listing on aifindr.org](https://aifindr.org/tools/productivity/craqly-ai-productivity-tool) · [Browse all listings](https://kbmjj123.github.io/aifindr.org/)
