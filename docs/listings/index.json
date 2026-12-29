@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T04:36:37.880Z",
+  "generatedAt": "2026-12-29T04:36:48.379Z",
   "items": [
     {
       "name": "17NAS",
@@ -288,6 +288,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/image/freeaigenerator-ai/",
       "pricing": "freemium",
       "submitterGithub": "YAN555999"
+    },
+    {
+      "name": "FutureInfra",
+      "slug": "futureinfra-ai-coding-tool",
+      "category": "code",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/code/futureinfra-ai-coding-tool/",
+      "pricing": "paid",
+      "submitterGithub": "uxidev"
     },
     {
       "name": "GenReel AI Video Extender",
