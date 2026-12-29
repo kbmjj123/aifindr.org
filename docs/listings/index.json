@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T04:41:21.584Z",
+  "generatedAt": "2026-12-29T04:42:43.415Z",
   "items": [
     {
       "name": "10xhuman",
@@ -472,6 +472,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/video/hypemigo-ai-video-generator/",
       "pricing": "paid",
       "submitterGithub": "lidilei"
+    },
+    {
+      "name": "ILAW Lesson Plan Generator",
+      "slug": "ilaw-lesson-plan-generator-ai-learning-tool",
+      "category": "education",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/education/ilaw-lesson-plan-generator-ai-learning-tool/",
+      "pricing": "freemium",
+      "submitterGithub": "sqblxhqyandex-bit"
     },
     {
       "name": "Image to Image",
