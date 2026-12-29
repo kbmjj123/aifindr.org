@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T03:34:47.619Z",
+  "generatedAt": "2026-12-29T03:34:51.497Z",
   "items": [
     {
       "name": "AI Texture",
@@ -448,6 +448,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/image/petpicto-ai-image-generator/",
       "pricing": "freemium",
       "submitterGithub": "kaiorahubdesk-seo"
+    },
+    {
+      "name": "Pic2Emoji",
+      "slug": "pic2emoji-ai-image-generator",
+      "category": "image",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/image/pic2emoji-ai-image-generator/",
+      "pricing": "freemium",
+      "submitterGithub": "aitoolweb"
     },
     {
       "name": "PicYep",
