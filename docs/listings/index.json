@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T03:45:51.199Z",
+  "generatedAt": "2026-12-29T03:45:55.019Z",
   "items": [
     {
       "name": "AI Texture",
@@ -24,6 +24,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/image/all-of-us-ai-image-generator/",
       "pricing": "freemium",
       "submitterGithub": "jacobGor123"
+    },
+    {
+      "name": "Answer Visibility Lab",
+      "slug": "answer-visibility-lab-ai-marketing-tool",
+      "category": "marketing",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/marketing/answer-visibility-lab-ai-marketing-tool/",
+      "pricing": "free",
+      "submitterGithub": "dark-node-labs"
     },
     {
       "name": "ArchyBase",
