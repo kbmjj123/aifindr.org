@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T04:36:07.491Z",
+  "generatedAt": "2026-12-29T04:36:17.367Z",
   "items": [
     {
       "name": "17NAS",
@@ -424,6 +424,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/productivity/inplain/",
       "pricing": "freemium",
       "submitterGithub": "io-oi-ai"
+    },
+    {
+      "name": "Jev Agent",
+      "slug": "jev-agent-ai-coding-tool",
+      "category": "code",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/code/jev-agent-ai-coding-tool/",
+      "pricing": "freemium",
+      "submitterGithub": "WallerChen"
     },
     {
       "name": "JevModel",
