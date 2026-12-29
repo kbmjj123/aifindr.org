@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T03:45:43.982Z",
+  "generatedAt": "2026-12-29T03:45:47.641Z",
   "items": [
     {
       "name": "AI Texture",
@@ -272,6 +272,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/video/haryai/",
       "pricing": "paid",
       "submitterGithub": "sunsiyuan"
+    },
+    {
+      "name": "Hashvix AI",
+      "slug": "hashvix-ai",
+      "category": "audio",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/audio/hashvix-ai/",
+      "pricing": "free",
+      "submitterGithub": "hashvixai"
     },
     {
       "name": "Hearl",
