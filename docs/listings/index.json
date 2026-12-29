@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T04:38:58.930Z",
+  "generatedAt": "2026-12-29T04:39:10.407Z",
   "items": [
     {
       "name": "10xhuman",
@@ -160,6 +160,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/video/burning-bridges-ai-1/",
       "pricing": "paid",
       "submitterGithub": "dspwell"
+    },
+    {
+      "name": "Can AI Bots Read My Site?",
+      "slug": "can-ai-bots-read-my-site",
+      "category": "marketing",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/marketing/can-ai-bots-read-my-site/",
+      "pricing": "free",
+      "submitterGithub": "mitdralla"
     },
     {
       "name": "Citelift",
