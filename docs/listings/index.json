@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T03:45:08.189Z",
+  "generatedAt": "2026-12-29T03:45:12.097Z",
   "items": [
     {
       "name": "AI Texture",
@@ -640,6 +640,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/video/seedance-2-0-ai/",
       "pricing": "freemium",
       "submitterGithub": null
+    },
+    {
+      "name": "Shazeus",
+      "slug": "shazeus-ai-coding-tool",
+      "category": "code",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/code/shazeus-ai-coding-tool/",
+      "pricing": "free",
+      "submitterGithub": "shazeus"
     },
     {
       "name": "SingMyVerse",
