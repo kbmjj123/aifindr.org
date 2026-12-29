@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T04:35:46.835Z",
+  "generatedAt": "2026-12-29T04:35:57.433Z",
   "items": [
     {
       "name": "17NAS",
@@ -392,6 +392,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/video/hypemigo-ai-video-generator/",
       "pricing": "paid",
       "submitterGithub": "lidilei"
+    },
+    {
+      "name": "Image to Image",
+      "slug": "image-to-image-ai-image-generator",
+      "category": "image",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/image/image-to-image-ai-image-generator/",
+      "pricing": "freemium",
+      "submitterGithub": "liubrain39"
     },
     {
       "name": "ImgToImg AI",
