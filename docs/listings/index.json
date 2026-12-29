@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T03:35:29.388Z",
+  "generatedAt": "2026-12-29T03:35:33.522Z",
   "items": [
     {
       "name": "AI Texture",
@@ -600,6 +600,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/education/sayitvid-ai-learning-tool/",
       "pricing": "free",
       "submitterGithub": "sayitvid"
+    },
+    {
+      "name": "SeaBell",
+      "slug": "seabell-ai-writing-tool",
+      "category": "writing",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/writing/seabell-ai-writing-tool/",
+      "pricing": "freemium",
+      "submitterGithub": "xiyuanxi777"
     },
     {
       "name": "Seed Audio 1.5",
