@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T03:35:00.035Z",
+  "generatedAt": "2026-12-29T03:35:04.257Z",
   "items": [
     {
       "name": "AI Texture",
@@ -472,6 +472,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/image/picyep-ai-image-generator/",
       "pricing": "freemium",
       "submitterGithub": "Liujiacheng-yuexin"
+    },
+    {
+      "name": "PixPurge",
+      "slug": "pixpurge-ai-image-generator",
+      "category": "image",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/image/pixpurge-ai-image-generator/",
+      "pricing": "freemium",
+      "submitterGithub": "githubi2"
     },
     {
       "name": "Posewear dir",
