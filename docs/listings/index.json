@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T04:34:47.624Z",
+  "generatedAt": "2026-12-29T04:34:57.669Z",
   "items": [
     {
       "name": "17NAS",
@@ -1016,6 +1016,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/video/videoeditor-ai/",
       "pricing": "freemium",
       "submitterGithub": null
+    },
+    {
+      "name": "VocalSeparator",
+      "slug": "vocalseparator-ai-audio-tool",
+      "category": "audio",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/audio/vocalseparator-ai-audio-tool/",
+      "pricing": "free",
+      "submitterGithub": "xuhaoying"
     },
     {
       "name": "Voice To Instrument",
