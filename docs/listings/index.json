@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T04:43:42.172Z",
+  "generatedAt": "2026-12-29T04:44:01.133Z",
   "items": [
     {
       "name": "10xhuman",
@@ -744,6 +744,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/data/openfate-ai-data-tool/",
       "pricing": "freemium",
       "submitterGithub": "openfate-ai"
+    },
+    {
+      "name": "OpenTypeless",
+      "slug": "opentypeless-ai-productivity-tool",
+      "category": "productivity",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/productivity/opentypeless-ai-productivity-tool/",
+      "pricing": "freemium",
+      "submitterGithub": "tover0314-w"
     },
     {
       "name": "Orkas",
