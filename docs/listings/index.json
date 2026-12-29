@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T04:38:33.578Z",
+  "generatedAt": "2026-12-29T04:38:43.043Z",
   "items": [
     {
       "name": "10xhuman",
@@ -472,6 +472,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/productivity/inplain/",
       "pricing": "freemium",
       "submitterGithub": "io-oi-ai"
+    },
+    {
+      "name": "Interview Copilot AI",
+      "slug": "interview-copilot-ai",
+      "category": "productivity",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/productivity/interview-copilot-ai/",
+      "pricing": "paid",
+      "submitterGithub": "somedudeokay"
     },
     {
       "name": "Jev Agent",
