@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T04:35:57.433Z",
+  "generatedAt": "2026-12-29T04:36:07.491Z",
   "items": [
     {
       "name": "17NAS",
@@ -584,6 +584,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/video/motion-transfer-ai-video-generator/",
       "pricing": "freemium",
       "submitterGithub": "harrisliu525"
+    },
+    {
+      "name": "MyPhotoAI",
+      "slug": "myphotoai",
+      "category": "image",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/image/myphotoai/",
+      "pricing": "paid",
+      "submitterGithub": "Kiragu-Maina"
     },
     {
       "name": "Nano2Image",
