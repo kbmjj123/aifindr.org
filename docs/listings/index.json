@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T04:35:37.666Z",
+  "generatedAt": "2026-12-29T04:35:46.835Z",
   "items": [
     {
       "name": "17NAS",
@@ -904,6 +904,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/audio/suno-prompt-lab-ai-audio-tool/",
       "pricing": "free",
       "submitterGithub": "dark-node-labs"
+    },
+    {
+      "name": "Swarn Siddhi",
+      "slug": "swarn-siddhi-ai-tool",
+      "category": "other",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/other/swarn-siddhi-ai-tool/",
+      "pricing": "freemium",
+      "submitterGithub": "lapaasindia"
     },
     {
       "name": "TakeWeave",
