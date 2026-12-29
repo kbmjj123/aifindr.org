@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T03:34:06.233Z",
+  "generatedAt": "2026-12-29T03:34:10.222Z",
   "items": [
     {
       "name": "AI Texture",
@@ -520,6 +520,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/video/seedance-2-0-ai/",
       "pricing": "freemium",
       "submitterGithub": null
+    },
+    {
+      "name": "SingMyVerse",
+      "slug": "singmyverse-ai-audio-tool",
+      "category": "audio",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/audio/singmyverse-ai-audio-tool/",
+      "pricing": "freemium",
+      "submitterGithub": "jackchang980-dev"
     },
     {
       "name": "SkillHubs",
