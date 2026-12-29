@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T04:39:10.407Z",
+  "generatedAt": "2026-12-29T04:39:30.835Z",
   "items": [
     {
       "name": "10xhuman",
@@ -16,6 +16,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/code/17nas-ai-coding-tool/",
       "pricing": "free",
       "submitterGithub": "AmigaMeow"
+    },
+    {
+      "name": "3D AI Tools",
+      "slug": "3d-ai-tools",
+      "category": "image",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/image/3d-ai-tools/",
+      "pricing": "free",
+      "submitterGithub": "qqxufo"
     },
     {
       "name": "AEGIS",
