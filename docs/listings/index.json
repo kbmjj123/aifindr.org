@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T04:43:31.627Z",
+  "generatedAt": "2026-12-29T04:43:42.172Z",
   "items": [
     {
       "name": "10xhuman",
@@ -824,6 +824,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/image/posewear-dir-ai-image-generator/",
       "pricing": "paid",
       "submitterGithub": null
+    },
+    {
+      "name": "Prezto",
+      "slug": "prezto-ai-productivity-tool",
+      "category": "productivity",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/productivity/prezto-ai-productivity-tool/",
+      "pricing": "freemium",
+      "submitterGithub": "Yice-AI"
     },
     {
       "name": "ProfessionalHeadshot.io: Work-Ready Portraits from Selfies",
