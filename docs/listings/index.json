@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T03:34:25.439Z",
+  "generatedAt": "2026-12-29T03:34:29.582Z",
   "items": [
     {
       "name": "AI Texture",
@@ -120,6 +120,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/image/deep-swap-ai/",
       "pricing": "free",
       "submitterGithub": "FaceSwapAI2"
+    },
+    {
+      "name": "DevSnips",
+      "slug": "devsnips-ai-tool",
+      "category": "other",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/other/devsnips-ai-tool/",
+      "pricing": "free",
+      "submitterGithub": "sarthakbystander"
     },
     {
       "name": "EditLoop",
