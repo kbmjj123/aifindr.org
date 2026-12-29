@@ -164,7 +164,13 @@ export default defineEventHandler(async (event) => {
   const listing = await writeListingPage(env, {
     slug, category, name, website,
     pricing, shortDescription: body.short_description || undefined,
+    metaDescription: body.meta_description || body.description || undefined,
     submitterGithub, submitterSite,
+    body: body.body || null,
+    logo: body.logo || null,
+    screenshots: body.screenshots ? JSON.stringify(body.screenshots) : null,
+    platforms: Array.isArray(body.platforms) ? body.platforms.join(',') : null,
+    launched: body.launched || null,
   })
   if (listing) {
     listingPath = listing.path

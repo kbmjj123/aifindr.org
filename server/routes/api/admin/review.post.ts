@@ -109,8 +109,14 @@ export default defineEventHandler(async (event) => {
       website: tool.website as string | null,
       pricing: tool.pricing as string | null,
       shortDescription: tool.short_description as string | null,
+      metaDescription: tool.meta_description as string | null,
       submitterGithub,
       submitterSite: tool.submitter_site as string | null,
+      body: tool.body as string | null,
+      logo: tool.logo as string | null,
+      screenshots: tool.screenshots as string | null,
+      platforms: tool.platforms as string | null,
+      launched: tool.launched as string | null,
     })
     if (listing) {
       await env.DB.prepare('UPDATE tools SET content_path = ? WHERE id = ?').bind(listing.path, toolId).run()

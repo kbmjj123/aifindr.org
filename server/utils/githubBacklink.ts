@@ -13,8 +13,17 @@ export interface ListingPageInput {
   website?: string | null
   pricing?: string | null
   shortDescription?: string | null
+  metaDescription?: string | null
   submitterGithub?: string | null
   submitterSite?: string | null
+  body?: string | null
+  logo?: string | null
+  /** D1 中的 JSON 数组字符串，或已解析的数组 */
+  screenshots?: string | string[] | null
+  platforms?: string | null
+  launched?: string | null
+  /** GitHub Pages 站点根，默认 DEFAULT_PAGES_BASE */
+  pagesBase?: string | null
   /** 已有文件的路径；存在时原地更新，避免 slug/category 改动后留下孤儿文件 */
   existingPath?: string | null
 }
@@ -57,34 +66,92 @@ export function safeHttpUrl(raw: string | null | undefined): string | null {
   return value.replace(/\)/g, '%29')
 }
 
+/** 正文中的内部取证段落不进入公开收录页 */
+const INTERNAL_SECTION = /^##\s*(What the site says|What we checked|Verification status|Evidence)\b/i
+
+function cleanOverview(body: string | null | undefined, shortDescription: string): string {
+  const lines = String(body || '').replace(/\r\n/g, '\n').split('\n')
+  const kept: string[] = []
+  for (const line of lines) {
+    if (INTERNAL_SECTION.test(line.trim())) break
+    kept.push(line)
+  }
+  const text = kept.join('\n').trim()
+    .replace(/^#\s+[^\n]+\n+/, '')
+    .replace(/^According to the site's own public copy[^\n]*\n*/i, '')
+    .trim()
+  if (text.split(/\s+/).filter(Boolean).length >= 25) return text
+  return shortDescription
+}
+
+function parseScreenshots(raw: ListingPageInput['screenshots']): string[] {
+  if (Array.isArray(raw)) return raw.map(safeHttpUrl).filter((u): u is string => !!u)
+  if (typeof raw !== 'string' || !raw.trim()) return []
+  try {
+    const parsed: unknown = JSON.parse(raw)
+    if (Array.isArray(parsed)) return parsed.map(v => safeHttpUrl(typeof v === 'string' ? v : null))
+      .filter((u): u is string => !!u)
+  } catch { /* 非法 JSON 视为空 */ }
+  return []
+}
+
+function escapeTableCell(value: string): string {
+  return escapeMarkdownText(value).replace(/\|/g, '\\|')
+}
+
 function buildMarkdown(input: ListingPageInput): string {
-  const title = escapeFrontMatter(input.name)
-  const description = escapeFrontMatter(input.shortDescription || `${input.name} — listed on aifindr.org`)
-  const lines: string[] = [
-    '---',
-    `title: ${title}`,
-    `description: ${description}`,
-    `permalink: /listings/${input.category}/${input.slug}/`,
-    '---',
-    '',
-    `# ${escapeMarkdownText(input.name)}`,
-    '',
-    `Category: ${escapeMarkdownText(input.category)}`,
-  ]
-
-  if (input.pricing) lines.push(`Pricing: ${escapeMarkdownText(input.pricing)}`)
-
+  const shortDescription = String(input.shortDescription || input.metaDescription || `${input.name} — listed on aifindr.org`).trim()
+  const overview = cleanOverview(input.body, shortDescription)
+  const logo = safeHttpUrl(input.logo)
+  const screenshots = parseScreenshots(input.screenshots).slice(0, 3)
   const website = safeHttpUrl(input.website)
-  if (website) lines.push('', `[Visit website](<${website}>) — listed on [aifindr.org](https://aifindr.org).`)
-
   const submitterSite = safeHttpUrl(input.submitterSite)
   const submitterName = input.submitterGithub
     ? escapeMarkdownText(input.submitterGithub)
     : 'the submitter'
-  if (submitterSite) {
-    lines.push('', `Submitted by [${submitterName}](${submitterSite}) — discovered and contributed to aifindr.org.`)
+  const pagesBase = (input.pagesBase || DEFAULT_PAGES_BASE).replace(/\/+$/, '')
+  const platforms = String(input.platforms || '').split(',').map(s => s.trim()).filter(Boolean)
+
+  const lines: string[] = [
+    '---',
+    `title: ${escapeFrontMatter(input.name)}`,
+    `description: ${escapeFrontMatter(shortDescription)}`,
+    `permalink: /listings/${input.category}/${input.slug}/`,
+    '---',
+    '',
+  ]
+  if (logo) lines.push(`<img src="${logo}" alt="${escapeMarkdownText(input.name)}" width="96" />`, '')
+  lines.push(`# ${escapeMarkdownText(input.name)}`, '', `> ${escapeMarkdownText(shortDescription)}`, '')
+  if (overview && overview !== shortDescription) {
+    lines.push('## Overview', '', overview, '')
   }
 
+  const details: string[] = [
+    `| Category | ${escapeTableCell(input.category)} |`,
+  ]
+  if (input.pricing) details.push(`| Pricing | ${escapeTableCell(input.pricing)} |`)
+  if (platforms.length) details.push(`| Platforms | ${platforms.map(escapeTableCell).join(', ')} |`)
+  if (input.launched) details.push(`| Launched | ${escapeTableCell(input.launched)} |`)
+  if (website) {
+    const host = new URL(website).hostname.replace(/^www\./, '')
+    details.push(`| Website | [${escapeTableCell(host)}](<${website}>) |`)
+  }
+  lines.push('## Details', '', '| | |', '| --- | --- |', ...details, '')
+
+  if (screenshots.length) {
+    lines.push('## Screenshots', '')
+    for (const shot of screenshots) {
+      lines.push(`![${escapeMarkdownText(input.name)} screenshot](${shot})`, '')
+    }
+  }
+
+  lines.push('---', '')
+  if (submitterSite) {
+    lines.push(`Submitted by [${submitterName}](${submitterSite}) — discovered and contributed to [aifindr.org](https://aifindr.org).`, '')
+  }
+  lines.push(
+    `[View full listing on aifindr.org](https://aifindr.org/tools/${input.category}/${input.slug}) · [Browse all listings](${pagesBase}/)`,
+  )
   return `${lines.join('\n')}\n`
 }
 
@@ -171,7 +238,7 @@ export async function writeListingPage(
   const ok = await putRepoFile(
     token,
     path,
-    buildMarkdown(input),
+    buildMarkdown({ ...input, pagesBase: env.GITHUB_PAGES_BASE || DEFAULT_PAGES_BASE }),
     `chore: ${input.existingPath ? 'update' : 'add'} listing page for ${input.slug}`,
   )
   if (!ok) return null

@@ -17,9 +17,15 @@ interface ListingRow {
   website: string | null
   pricing: string | null
   short_description: string | null
+  meta_description: string | null
   submitter_github: string | null
   submitter_site: string | null
   content_path: string | null
+  body: string | null
+  logo: string | null
+  screenshots: string | null
+  platforms: string | null
+  launched: string | null
 }
 
 /**
@@ -47,8 +53,9 @@ export default defineEventHandler(async (event) => {
   }
 
   const { results } = await env.DB.prepare(`
-    SELECT id, slug, category, name, website, pricing, short_description,
-           submitter_github, submitter_site, content_path
+    SELECT id, slug, category, name, website, pricing, short_description, meta_description,
+           submitter_github, submitter_site, content_path,
+           body, logo, screenshots, platforms, launched
     FROM tools
     WHERE status = 'active' AND submitter_site IS NOT NULL AND submitter_site != ''
     ORDER BY id
@@ -87,9 +94,15 @@ export default defineEventHandler(async (event) => {
         website: row.website,
         pricing: row.pricing,
         shortDescription: row.short_description,
+        metaDescription: row.meta_description,
         submitterGithub: row.submitter_github,
         submitterSite: row.submitter_site,
         existingPath: row.content_path,
+        body: row.body,
+        logo: row.logo,
+        screenshots: row.screenshots,
+        platforms: row.platforms,
+        launched: row.launched,
       })
       if (listing) {
         if (listing.path !== row.content_path) {

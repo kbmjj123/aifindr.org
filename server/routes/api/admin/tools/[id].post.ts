@@ -144,8 +144,14 @@ export default defineEventHandler(async (event) => {
         website: fresh.website as string | null,
         pricing: fresh.pricing as string | null,
         shortDescription: fresh.short_description as string | null,
+        metaDescription: fresh.meta_description as string | null,
         submitterGithub: fresh.submitter_github as string | null,
         submitterSite: fresh.submitter_site as string | null,
+        body: fresh.body as string | null,
+        logo: fresh.logo as string | null,
+        screenshots: fresh.screenshots as string | null,
+        platforms: fresh.platforms as string | null,
+        launched: fresh.launched as string | null,
         existingPath: existing.content_path as string | null,
       })
       if (result && result.path !== existing.content_path) {
