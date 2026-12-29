@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T03:34:29.582Z",
+  "generatedAt": "2026-12-29T03:34:33.279Z",
   "items": [
     {
       "name": "AI Texture",
@@ -648,6 +648,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/video/tokclip-ai-video-generator/",
       "pricing": "freemium",
       "submitterGithub": "ezcat207"
+    },
+    {
+      "name": "Translator Max",
+      "slug": "translator-max-ai-writing-tool",
+      "category": "writing",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/writing/translator-max-ai-writing-tool/",
+      "pricing": "freemium",
+      "submitterGithub": "TranslatorMax"
     },
     {
       "name": "TrueDraft CAD",
