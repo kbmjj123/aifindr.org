@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T04:34:14.986Z",
+  "generatedAt": "2026-12-29T04:34:24.987Z",
   "items": [
     {
       "name": "AEGIS",
@@ -504,6 +504,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/video/makefacelessvideo-ai-video-generator/",
       "pricing": "freemium",
       "submitterGithub": "danne0051-lab"
+    },
+    {
+      "name": "MangaMade",
+      "slug": "mangamade-ai-image-generator",
+      "category": "image",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/image/mangamade-ai-image-generator/",
+      "pricing": "paid",
+      "submitterGithub": "hmzlife"
     },
     {
       "name": "Massvai",
