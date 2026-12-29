@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T04:33:21.358Z",
+  "generatedAt": "2026-12-29T04:33:31.279Z",
   "items": [
     {
       "name": "AEGIS",
@@ -216,6 +216,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/code/fileforge-ai-coding-tool/",
       "pricing": "free",
       "submitterGithub": "andronaft"
+    },
+    {
+      "name": "FlashCrafter Growth Brief",
+      "slug": "flashcrafter-growth-brief-ai-marketing-tool",
+      "category": "marketing",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/marketing/flashcrafter-growth-brief-ai-marketing-tool/",
+      "pricing": "free",
+      "submitterGithub": "emarutian"
     },
     {
       "name": "Footalytics",
