@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T04:40:17.595Z",
+  "generatedAt": "2026-12-29T04:41:21.584Z",
   "items": [
     {
       "name": "10xhuman",
@@ -112,6 +112,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/marketing/answer-visibility-lab-ai-marketing-tool/",
       "pricing": "free",
       "submitterGithub": "dark-node-labs"
+    },
+    {
+      "name": "AppScreenshots",
+      "slug": "appscreenshots-ai-image-generator",
+      "category": "image",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/image/appscreenshots-ai-image-generator/",
+      "pricing": "freemium",
+      "submitterGithub": "horace68"
     },
     {
       "name": "ArchyBase",
