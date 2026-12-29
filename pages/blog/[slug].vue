@@ -45,23 +45,34 @@
 </template>
 
 <script setup lang="ts">
+interface BlogTranslation {
+  title: string
+  content: string | null
+  cover_image: string | null
+  meta_desc: string | null
+}
+interface BlogPost {
+  slug: string
+  published_at: number | null
+  updated_at: number | null
+  translations: Record<string, BlogTranslation>
+}
+
 const route = useRoute()
-const slug = computed(() => route.params.slug as string)
+const slug = computed(() => String(route.params.slug || ''))
 const siteUrl = 'https://aifindr.org'
+const { get } = useApi()
 
-const post = ref<any>(null)
-const loading = ref(true)
-const error = ref(false)
+const { data: post, pending: loading, error: fetchError } = await useAsyncData<BlogPost | null>(
+  () => `blog-post-${slug.value}`,
+  () => get<BlogPost>(`/api/blog/${slug.value}`).catch(() => null),
+  { default: () => null },
+)
+const error = computed(() => !post.value || !!fetchError.value)
 
-const postTitle = computed(() =>
-  post.value?.translations?.en?.title || ''
-)
-const content = computed(() =>
-  post.value?.translations?.en?.content || ''
-)
-const coverImage = computed(() =>
-  post.value?.translations?.en?.cover_image || ''
-)
+const postTitle = computed(() => post.value?.translations?.en?.title || '')
+const content = computed(() => post.value?.translations?.en?.content || '')
+const coverImage = computed(() => post.value?.translations?.en?.cover_image || '')
 
 function formatDate(ts: number | string) {
   if (!ts) return ''
@@ -69,64 +80,43 @@ function formatDate(ts: number | string) {
   return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
 }
 
-// Canonical URL (known from route, no need to wait)
-useHead({
-  link: [{ rel: 'canonical', href: `${siteUrl}/blog/${slug.value}` }],
-})
-
-onMounted(async () => {
-  try {
-    post.value = await $fetch(`/api/blog/${slug.value}`)
-  } catch {
-    error.value = true
-  } finally {
-    loading.value = false
-  }
-})
-
 usePageSeo(() => ({
   title: postTitle.value || 'Blog Post',
   template: 'blog',
   description: post.value?.translations?.en?.meta_desc || '',
 }))
 
-// Article-level SEO: Schema + OG meta
-watch(post, (val) => {
-  if (!val) return
-  const en = val.translations?.en || {}
-  const title = en.title || ''
-  const description = en.meta_desc || ''
-  const cover = en.cover_image || ''
-  const url = `${siteUrl}/blog/${val.slug}`
-  const publishedAt = val.published_at ? new Date(val.published_at * 1000).toISOString() : ''
-  const updatedAt = val.updated_at ? new Date(val.updated_at * 1000).toISOString() : ''
-
-  useHead({
-    meta: [
-      { property: 'og:type', content: 'article' },
-      ...(publishedAt ? [{ property: 'article:published_time', content: publishedAt }] : []),
-      ...(updatedAt ? [{ property: 'article:modified_time', content: updatedAt }] : []),
-      ...(cover ? [
-        { property: 'og:image', content: cover },
-        { name: 'twitter:image', content: cover },
-      ] : []),
-    ],
-    script: [
-      {
-        type: 'application/ld+json',
-        innerHTML: JSON.stringify({
-          '@context': 'https://schema.org',
-          '@type': 'Article',
-          headline: title,
-          description,
-          image: cover || undefined,
-          datePublished: publishedAt || undefined,
-          dateModified: updatedAt || undefined,
-          author: { '@type': 'Organization', name: 'aifindr.org', url: siteUrl },
-          mainEntityOfPage: { '@type': 'WebPage', '@id': url },
-        }),
-      },
-    ],
-  })
-})
+// Canonical + article-level SEO: Schema & OG meta（响应式 getter，SSR 首屏即输出）
+useHead(() => ({
+  link: [{ rel: 'canonical', href: `${siteUrl}/blog/${slug.value}` }],
+  meta: post.value ? [
+    { property: 'og:type', content: 'article' },
+    ...(post.value.published_at
+      ? [{ property: 'article:published_time', content: new Date(post.value.published_at * 1000).toISOString() }]
+      : []),
+    ...(post.value.updated_at
+      ? [{ property: 'article:modified_time', content: new Date(post.value.updated_at * 1000).toISOString() }]
+      : []),
+    ...(coverImage.value ? [
+      { property: 'og:image', content: coverImage.value },
+      { name: 'twitter:image', content: coverImage.value },
+    ] : []),
+  ] : [],
+  script: post.value ? [{
+    type: 'application/ld+json',
+    innerHTML: JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: postTitle.value,
+      description: post.value.translations?.en?.meta_desc || '',
+      image: coverImage.value || undefined,
+      datePublished: post.value.published_at
+        ? new Date(post.value.published_at * 1000).toISOString() : undefined,
+      dateModified: post.value.updated_at
+        ? new Date(post.value.updated_at * 1000).toISOString() : undefined,
+      author: { '@type': 'Organization', name: 'aifindr.org', url: siteUrl },
+      mainEntityOfPage: { '@type': 'WebPage', '@id': `${siteUrl}/blog/${post.value.slug}` },
+    }),
+  }] : [],
+}))
 </script>

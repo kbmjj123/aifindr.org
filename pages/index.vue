@@ -90,8 +90,19 @@
       </div>
       <div class="flex flex-wrap items-center gap-4 font-body text-[11px]">
         <NuxtLink to="/backlink-sites" style="color: var(--color-accent)">Browse all sites &rarr;</NuxtLink>
+        <NuxtLink to="/backlink-sites/all" style="color: var(--color-accent)">Sites A–Z &rarr;</NuxtLink>
         <NuxtLink to="/submission-lists" style="color: var(--color-accent)">See curated lists &rarr;</NuxtLink>
       </div>
+    </div>
+    <div v-if="directoryLinks.length" class="mt-4 pt-3 font-body text-[11px]" :style="{ borderTop: '1px solid var(--color-border)' }">
+      <span style="color: var(--color-text-muted)">Top platforms:</span>
+      <NuxtLink v-for="site in directoryLinks" :key="site.slug" :to="`/backlink-sites/${site.slug}`"
+        class="inline-block mr-3 no-underline" style="color: var(--color-text-link)">{{ site.name }}</NuxtLink>
+    </div>
+    <div v-if="listLinks.length" class="mt-2 font-body text-[11px]">
+      <span style="color: var(--color-text-muted)">Curated lists:</span>
+      <NuxtLink v-for="list in listLinks" :key="list.slug" :to="`/submission-lists/${list.slug}`"
+        class="inline-block mr-3 no-underline" style="color: var(--color-text-link)">{{ list.title }}</NuxtLink>
     </div>
   </section>
 
@@ -141,6 +152,7 @@
 <script setup lang="ts">
 import { CATEGORIES } from '~/types/tool'
 import type { HomeResponse } from '~/types/home'
+import type { DirectorySite, SubmissionList } from '~/types/submissionSite'
 const { get } = useApi()
 
 const categories = CATEGORIES
@@ -148,11 +160,26 @@ const { data: homeData } = await useAsyncData('home', () =>
   get<HomeResponse>('/api/home'),
   { default: () => null }
 )
+// 首页向深层页面传导内链权重：每页各取 6 个高价值入口
+const { data: directoryData } = await useAsyncData('home-directory-links', () =>
+  get<{ sites: DirectorySite[] }>('/api/submission-sites/directory'),
+  { default: () => ({ sites: [] }) }
+)
+const { data: listsData } = await useAsyncData('home-list-links', () =>
+  get<{ lists: SubmissionList[] }>('/api/submission-lists'),
+  { default: () => ({ lists: [] }) }
+)
 
 const trending = computed(() => homeData.value?.trending ?? [])
 const featured = computed(() => homeData.value?.featured ?? [])
 const recent = computed(() => homeData.value?.recent ?? [])
 const catCounts = computed(() => homeData.value?.categoryCounts ?? {})
+const directoryLinks = computed(() =>
+  [...directoryData.value.sites]
+    .sort((a, b) => (b.domain_rating ?? -1) - (a.domain_rating ?? -1))
+    .slice(0, 6)
+)
+const listLinks = computed(() => listsData.value.lists.slice(0, 6))
 
 usePageSeo({
   description: 'Find the best AI tools for any task. Open-source AI tools directory across 12 categories. Submit your tool, get free backlinks.',

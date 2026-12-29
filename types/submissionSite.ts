@@ -249,6 +249,13 @@ export const PRICING_LABELS: Record<SubmissionPricing, string> = {
   unknown: 'Unknown',
 }
 
+/** /api/submission-sites/directory 的轻量条目 */
+export interface DirectorySite {
+  slug: string
+  name: string
+  domain_rating: number | null
+}
+
 export const METHOD_LABELS: Record<SubmissionMethod, string> = {
   form: 'Online form',
   github_pr: 'GitHub pull request',

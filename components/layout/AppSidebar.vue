@@ -33,6 +33,7 @@
     <div class="mb-1">
       <div class="nav-section-title">Backlink Directory</div>
       <NavItem to="/backlink-sites" icon="🌐" label="All Sites" />
+      <NavItem to="/backlink-sites/all" icon="🔤" label="Sites A–Z" />
       <NavItem to="/submission-lists" icon="🏆" label="Curated Lists" />
     </div>
 
@@ -101,6 +102,7 @@
 
           <div class="nav-section-title">Backlink Directory</div>
           <NavItem to="/backlink-sites" icon="🌐" label="All Sites" @click="isMobileMenuOpen = false" />
+          <NavItem to="/backlink-sites/all" icon="🔤" label="Sites A–Z" @click="isMobileMenuOpen = false" />
           <NavItem to="/submission-lists" icon="🏆" label="Curated Lists" @click="isMobileMenuOpen = false" />
 
           <div class="mt-6 pt-4" :style="{ borderTop: '1px solid var(--color-border)' }">

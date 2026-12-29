@@ -1,6 +1,20 @@
 import { CATEGORIES } from '~/types/category'
 import { getEnv, siteUrl } from '~/server/utils/env'
 
+/** D1 datetime('now') 输出 "YYYY-MM-DD HH:MM:SS"（UTC、空格分隔），
+ *  @nuxtjs/sitemap 只接受 W3C 日期（需 T 与 Z/偏移），否则静默丢弃 lastmod */
+function toW3cDate(value: string | null | undefined): string | undefined {
+  if (!value) return undefined
+  const trimmed = value.trim()
+  if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?(\.\d+)?(Z|[+-]\d{2}:\d{2})$/.test(trimmed)) {
+    return trimmed
+  }
+  if (/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(trimmed)) {
+    return `${trimmed.replace(' ', 'T')}Z`
+  }
+  return undefined
+}
+
 export default defineEventHandler(async (event) => {
   const env = getEnv(event)
 
@@ -10,7 +24,7 @@ export default defineEventHandler(async (event) => {
 
   const urls = tools.map(tool => ({
     url: siteUrl(env, `/tools/${tool.category}/${tool.slug}`),
-    lastmod: tool.updated_at || tool.submitted_at,
+    lastmod: toW3cDate(tool.updated_at || tool.submitted_at),
     changefreq: 'weekly',
     priority: 0.8,
   }))
@@ -33,7 +47,7 @@ export default defineEventHandler(async (event) => {
   for (const site of submissionSites || []) {
     urls.push({
       url: siteUrl(env, `/backlink-sites/${site.slug}`),
-      lastmod: site.updated_at || site.created_at,
+      lastmod: toW3cDate(site.updated_at || site.created_at),
       changefreq: 'monthly',
       priority: 0.6,
     })
@@ -46,7 +60,7 @@ export default defineEventHandler(async (event) => {
   for (const list of submissionLists || []) {
     urls.push({
       url: siteUrl(env, `/submission-lists/${list.slug}`),
-      lastmod: list.updated_at || list.created_at,
+      lastmod: toW3cDate(list.updated_at || list.created_at),
       changefreq: 'weekly',
       priority: 0.7,
     })

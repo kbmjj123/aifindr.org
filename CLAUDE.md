@@ -22,8 +22,8 @@
 | 框架 | Nuxt `^4` + Vue `^3.5` + TypeScript，ESM |
 | 样式 | Tailwind CSS v4，经 `@tailwindcss/postcss` 接入；**没有** `tailwind.config.ts`，主题变量在 `assets/css/main.css` |
 | 内容模块 | `@nuxt/content` 已安装，但工具数据**不**走 `queryCollection`；工具正文是 D1 `tools.body` 中的 Markdown 字符串 |
-| 渲染 | 单一 Cloudflare Worker 上的 Nitro SSR；`routeRules` 仅对 `/admin/**`、`/blog`、`/blog/*` 设 `ssr: false`；**没有** prerender / ISR / SWR 配置 |
-| 后端 | Nitro server routes：`server/routes/api/` 下约 63 个端点，与页面同属一个 Worker，不存在独立 API Worker |
+| 渲染 | 单一 Cloudflare Worker 上的 Nitro SSR；`routeRules` 仅对 `/admin/**` 设 `ssr: false`（博客已改回 SSR）；**没有** prerender / ISR / SWR 配置 |
+| 后端 | Nitro server routes：`server/routes/api/` 下约 64 个端点，与页面同属一个 Worker，不存在独立 API Worker |
 | 数据 | Cloudflare D1 `DB`（`aifindr-db`）、KV `CACHE`、R2 `CDN`（公开域名 `https://cdn.aifindr.org`） |
 | 部署 | `wrangler.toml`：`main = .output/server/index.mjs` + `assets = .output/public`，nitro preset `cloudflare_module`（不是 Cloudflare Pages） |
 | 定时任务 | 4 条 cron（Workers Free 上限 5），由 `server/plugins/scheduled.ts` 的 `cloudflare:scheduled` 钩子分发；三个每日批量巡检合并到 `0 3 * * *` 顺序执行并各自隔离错误 |
@@ -42,10 +42,10 @@ aifindr.org/
 │   └── skills/                  ← debug-issue / explore-codebase / refactor-safely / review-changes /
 │                                  aifindr-tool-intake（本地流水线写内容，.codebuddy/skills 软链指向此处）
 ├── .github/workflows/            ← （空）早期 sync-to-d1 流程已移除
-├── pages/                       ← 26 个页面：首页、tools 列表/分类/子分类/标签/详情、
+├── pages/                       ← 27 个页面：首页、tools 列表/分类/子分类/标签/详情、
 │                                  submit、contributors、blog、admin（index/intake/posts/tools/users/submission-lists）、
 │                                  settings、privacy、terms、
-│                                  backlink-sites（目录/详情/数据来源与纠错）、submission-lists（索引/详情）
+│                                  backlink-sites（目录/A–Z 索引/详情/数据来源与纠错）、submission-lists（索引/详情）
 ├── components/                  ← layout / tool / category / search / submit / ui / admin / og / submission
 ├── composables/                 ← useApi、useAuth、useTools、useSearch、usePageSeo、
 │                                  useToolForm、useImageUpload、useMarkdown、useWebp、
@@ -128,7 +128,7 @@ aifindr.org/
 | 认证 | `auth/github.get`、`auth/callback.get`、`auth/me.get`、`auth/dev-login.get` |
 | 管理后台 | `admin/pending.get`、`admin/review.post`、`admin/publish-pr.post`（PR 工具一键发布：active 入库 + listing + B-03/F-02 + PR 评论 + squash merge）、`admin/backfill-listings.post`（批量补生成收录页，默认 dry-run）、`admin/tools/*`、`admin/posts/*`、`admin/users.get`、`admin/log.get`、`admin/feature.post`、`admin/broadcast.post` |
 | 内容 | `blog/*`、`contributors*`、`__sitemap__/urls.get`、`generate.post` |
-| 外链提交平台（公开） | `submission-sites/index.get`、`submission-sites/[slug].get`、`submission-sites/suggest.post`、`submission-lists/index.get`、`submission-lists/[slug].get`（不提供数据集导出端点） |
+| 外链提交平台（公开） | `submission-sites/index.get`、`submission-sites/[slug].get`、`submission-sites/directory.get`（`indexed=1` 轻量目录，供 `/backlink-sites/all`）、`submission-sites/suggest.post`、`submission-lists/index.get`、`submission-lists/[slug].get`（不提供数据集导出端点） |
 | 外链提交平台（后台） | `admin/submission-lists.get` / `.post`（新建）/ `refresh.post` / `[slug].post`（策展）、`admin/submission-sites.get` / `.post`（新增）/ `import.post`（批量）/ `[slug].get` / `[slug].post`（编辑补齐）、`admin/submission-reports/review.post` |
 | 用户邮件 | `user/email.post`、`user/email/verify/[token].get` |
 | 定时任务 | `cron/daily-ops`、`cron/link-checker`、`cron/monthly-report`、`cron/newsletter` |

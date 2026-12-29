@@ -44,22 +44,37 @@
 
     <!-- Pagination -->
     <div v-if="total > pageSize" class="flex items-center justify-center gap-3 mt-8">
-      <button class="page-btn text-[11px]" :disabled="page <= 1" @click="page--; loadPosts()">‹ Prev</button>
+      <button class="page-btn text-[11px]" :disabled="page <= 1" @click="page--">‹ Prev</button>
       <span class="font-body text-[11px]" style="color: var(--color-text-muted)">
         Page {{ page }} of {{ totalPages }}
       </span>
-      <button class="page-btn text-[11px]" :disabled="page >= totalPages" @click="page++; loadPosts()">Next ›</button>
+      <button class="page-btn text-[11px]" :disabled="page >= totalPages" @click="page++">Next ›</button>
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
+interface BlogPostSummary {
+  slug: string
+  title: string
+  meta_desc: string | null
+  cover_image: string | null
+  published_at: number | null
+  created_at: number
+}
+
+const { get } = useApi()
 const page = ref(1)
 const pageSize = 10
-const posts = ref<any[]>([])
-const total = ref(0)
-const loading = ref(true)
 
+const { data, pending: loading } = await useAsyncData<{ posts: BlogPostSummary[]; total: number }>(
+  () => `blog-index-${page.value}`,
+  () => get<{ posts: BlogPostSummary[]; total: number }>(`/api/blog?page=${page.value}&pageSize=${pageSize}`),
+  { watch: [page], default: () => ({ posts: [], total: 0 }) },
+)
+
+const posts = computed(() => data.value?.posts ?? [])
+const total = computed(() => data.value?.total ?? 0)
 const totalPages = computed(() => Math.max(1, Math.ceil(total.value / pageSize)))
 
 function formatDate(ts: number | string) {
@@ -68,25 +83,9 @@ function formatDate(ts: number | string) {
   return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })
 }
 
-async function loadPosts() {
-  loading.value = true
-  try {
-    const params = new URLSearchParams({ page: String(page.value), pageSize: String(pageSize) })
-    const res = await $fetch(`/api/blog?${params}`)
-    posts.value = (res as any).posts || []
-    total.value = (res as any).total || 0
-  } catch {
-    posts.value = []
-  } finally {
-    loading.value = false
-  }
-}
-
 usePageSeo({
   title: 'Blog',
   template: 'blog',
   description: 'Latest updates, AI tool reviews, and industry insights from the aifindr.org team.',
 })
-
-onMounted(loadPosts)
 </script>

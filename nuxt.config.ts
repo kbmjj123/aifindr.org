@@ -65,7 +65,9 @@ export default defineNuxtConfig({
 			'/admin/**',
 			'/api/**'
 		],
-    autoLastmod: true,
+    // 关闭自动 lastmod：autoLastmod 会把构建当天时间写给所有缺 lastmod 的静态页，
+    // 而动态页的真实更新时间由 /api/__sitemap__/urls 提供（见该文件的 toW3cDate）
+    autoLastmod: false,
     urls: [
       { loc: '/tools/audio/',        changefreq: 'weekly', priority: 0.6 },
       { loc: '/tools/image/',        changefreq: 'weekly', priority: 0.6 },
@@ -80,6 +82,7 @@ export default defineNuxtConfig({
       { loc: '/tools/research/',     changefreq: 'weekly', priority: 0.6 },
       { loc: '/tools/other/',        changefreq: 'weekly', priority: 0.6 },
       { loc: '/backlink-sites',      changefreq: 'daily',  priority: 0.7 },
+      { loc: '/backlink-sites/all',  changefreq: 'weekly', priority: 0.6 },
       { loc: '/backlink-sites/data', changefreq: 'monthly', priority: 0.5 },
       { loc: '/submission-lists',    changefreq: 'weekly', priority: 0.7 },
     ],
@@ -87,8 +90,6 @@ export default defineNuxtConfig({
 
   routeRules: {
     '/admin/**': { ssr: false },
-    '/blog':     { ssr: false },
-    '/blog/*':   { ssr: false },
   },
 
   postcss: {

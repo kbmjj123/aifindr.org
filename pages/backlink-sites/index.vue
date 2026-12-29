@@ -41,9 +41,14 @@
     </div>
 
     <div v-if="totalPages > 1" class="flex items-center justify-center gap-2 mt-8 flex-wrap">
-      <button class="btn-secondary !h-8 !px-3" :disabled="currentPage <= 1" @click="goPage(currentPage - 1)">← Prev</button>
-      <button v-for="p in visiblePages" :key="p" class="page-btn" :class="{ active: p === currentPage }" @click="goPage(p)">{{ p }}</button>
-      <button class="btn-secondary !h-8 !px-3" :disabled="currentPage >= totalPages" @click="goPage(currentPage + 1)">Next →</button>
+      <NuxtLink v-if="currentPage > 1" :to="pageLink(currentPage - 1)" rel="prev"
+        class="btn-secondary !h-8 !px-3 no-underline inline-flex items-center">← Prev</NuxtLink>
+      <button v-else class="btn-secondary !h-8 !px-3" type="button" disabled>← Prev</button>
+      <NuxtLink v-for="p in visiblePages" :key="p" :to="pageLink(p)"
+        class="page-btn no-underline inline-flex items-center justify-center" :class="{ active: p === currentPage }">{{ p }}</NuxtLink>
+      <NuxtLink v-if="currentPage < totalPages" :to="pageLink(currentPage + 1)" rel="next"
+        class="btn-secondary !h-8 !px-3 no-underline inline-flex items-center">Next →</NuxtLink>
+      <button v-else class="btn-secondary !h-8 !px-3" type="button" disabled>Next →</button>
     </div>
 
     <div class="mt-10 rounded-lg p-5" :style="{ background: 'var(--color-bg-surface)', border: '1px solid var(--color-border)' }">
@@ -53,6 +58,9 @@
         submission page before relying on pricing or link attributes. All explanatory text here is written by aifindr.org.
       </p>
       <div class="flex flex-wrap items-center gap-3 mt-3">
+        <NuxtLink to="/backlink-sites/all" class="font-body text-[11px] no-underline" style="color: var(--color-text-link)">
+          All platforms A–Z →
+        </NuxtLink>
         <NuxtLink to="/backlink-sites/data" class="font-body text-[11px] no-underline" style="color: var(--color-text-link)">
           How this data is sourced →
         </NuxtLink>
@@ -86,7 +94,7 @@ for (const key of Object.keys(EMPTY_SUBMISSION_FILTERS) as (keyof SubmissionFilt
   const value = route.query[key]
   if (typeof value === 'string') filters.value[key] = value
 }
-const currentPage = ref(Math.max(1, Number(route.query.page) || 1))
+const currentPage = computed(() => Math.max(1, Number(route.query.page) || 1))
 const pageSize = 24
 
 const debouncedQ = ref(filters.value.q)
@@ -96,13 +104,18 @@ watch(() => filters.value.q, (value) => {
   searchTimer = setTimeout(() => { debouncedQ.value = value }, 250)
 })
 
-watch([filters, currentPage], ([f, pg]) => {
+function pageLink(p: number) {
   const query: Record<string, string> = {}
   for (const key of Object.keys(EMPTY_SUBMISSION_FILTERS) as (keyof SubmissionFilterState)[]) {
-    if (f[key] && f[key] !== EMPTY_SUBMISSION_FILTERS[key]) query[key] = f[key]
+    const value = filters.value[key]
+    if (value && value !== EMPTY_SUBMISSION_FILTERS[key]) query[key] = value
   }
-  if (pg > 1) query.page = String(pg)
-  router.replace({ query }).catch(() => {})
+  if (p > 1) query.page = String(p)
+  return { path: '/backlink-sites', query }
+}
+
+watch(filters, () => {
+  router.replace({ query: pageLink(1).query }).catch(() => {})
 }, { deep: true })
 
 const apiQuery = computed(() => {
@@ -141,13 +154,10 @@ const visiblePages = computed(() => {
   return pages
 })
 
-function goPage(p: number) {
-  currentPage.value = Math.min(totalPages.value, Math.max(1, p))
-}
 function resetFilters() {
   filters.value = { ...EMPTY_SUBMISSION_FILTERS }
   debouncedQ.value = ''
-  currentPage.value = 1
+  router.replace({ query: {} }).catch(() => {})
 }
 
 /** 筛选组合命中已发布榜单时 canonical 指向榜单页；其余带参数组合不索引，避免重复/门页 */

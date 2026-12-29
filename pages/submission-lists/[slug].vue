@@ -25,9 +25,14 @@
     </div>
 
     <div v-if="totalPages > 1" class="flex items-center justify-center gap-2 mt-8 flex-wrap">
-      <button class="btn-secondary !h-8 !px-3" :disabled="currentPage <= 1" @click="goPage(currentPage - 1)">← Prev</button>
-      <button v-for="p in visiblePages" :key="p" class="page-btn" :class="{ active: p === currentPage }" @click="goPage(p)">{{ p }}</button>
-      <button class="btn-secondary !h-8 !px-3" :disabled="currentPage >= totalPages" @click="goPage(currentPage + 1)">Next →</button>
+      <NuxtLink v-if="currentPage > 1" :to="{ query: { page: String(currentPage - 1) } }" rel="prev"
+        class="btn-secondary !h-8 !px-3 no-underline inline-flex items-center">← Prev</NuxtLink>
+      <button v-else class="btn-secondary !h-8 !px-3" type="button" disabled>← Prev</button>
+      <NuxtLink v-for="p in visiblePages" :key="p" :to="{ query: p > 1 ? { page: String(p) } : {} }"
+        class="page-btn no-underline inline-flex items-center justify-center" :class="{ active: p === currentPage }">{{ p }}</NuxtLink>
+      <NuxtLink v-if="currentPage < totalPages" :to="{ query: { page: String(currentPage + 1) } }" rel="next"
+        class="btn-secondary !h-8 !px-3 no-underline inline-flex items-center">Next →</NuxtLink>
+      <button v-else class="btn-secondary !h-8 !px-3" type="button" disabled>Next →</button>
     </div>
 
     <section class="mt-10 max-w-[760px]">
@@ -63,16 +68,11 @@ import {
 } from '~/types/submissionSite'
 
 const route = useRoute()
-const router = useRouter()
 const { get } = useApi()
 const slug = computed(() => String(route.params.slug || ''))
-const currentPage = ref(Math.max(1, Number(route.query.page) || 1))
+const currentPage = computed(() => Math.max(1, Number(route.query.page) || 1))
 const pageSize = 48
 const attribution = SUBMISSION_ATTRIBUTION
-
-watch(currentPage, (page) => {
-  router.replace({ query: page > 1 ? { page: String(page) } : {} }).catch(() => {})
-})
 
 const apiQuery = computed(() => `page=${currentPage.value}&pageSize=${pageSize}`)
 const { data, pending } = useAsyncData<SubmissionListDetailResponse | null>(
@@ -95,10 +95,6 @@ const visiblePages = computed(() => {
 const faq = computed<{ question: string; answer: string }[]>(() => {
   try { return JSON.parse(list.value?.faq || '[]') } catch { return [] }
 })
-
-function goPage(p: number) {
-  currentPage.value = Math.min(totalPages.value, Math.max(1, p))
-}
 
 usePageSeo(() => ({
   // seo_title 已含站点后缀，这里用纯标题交给 prefix 模板统一拼接

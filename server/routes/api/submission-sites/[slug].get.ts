@@ -30,7 +30,7 @@ export default defineEventHandler(async (event) => {
   const { results: relatedRows } = await env.DB.prepare(`
     SELECT s.slug, s.name, s.domain_rating, s.pricing, s.icon_url, r.weight
     FROM site_relations r
-    JOIN submission_sites s ON s.slug = r.related_slug AND s.status = 'active'
+    JOIN submission_sites s ON s.slug = r.related_slug AND s.status = 'active' AND s.indexed = 1
     WHERE r.site_slug = ? AND r.relation_type = 'similar' AND r.weight >= 3
     ORDER BY r.weight DESC, s.domain_rating DESC
     LIMIT 6
