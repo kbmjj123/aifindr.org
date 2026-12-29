@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T03:35:25.508Z",
+  "generatedAt": "2026-12-29T03:35:29.388Z",
   "items": [
     {
       "name": "AI Texture",
@@ -440,6 +440,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/image/nanoaiprompts-ai-image-prompt-library/",
       "pricing": "free",
       "submitterGithub": "rizwan365abdullah-star"
+    },
+    {
+      "name": "NovelShaft",
+      "slug": "novelshaft-ai-writing-tool",
+      "category": "writing",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/writing/novelshaft-ai-writing-tool/",
+      "pricing": "freemium",
+      "submitterGithub": "amano0406"
     },
     {
       "name": "OpenFate",
