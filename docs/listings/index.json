@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T03:34:14.685Z",
+  "generatedAt": "2026-12-29T03:34:21.309Z",
   "items": [
     {
       "name": "AI Texture",
@@ -104,6 +104,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/image/datephotos-ai-profile-photos-from-your-own-selfies/",
       "pricing": "paid",
       "submitterGithub": "jacobGor123"
+    },
+    {
+      "name": "DeedArc MCP Server",
+      "slug": "deedarc-mcp-server-ai-business-tool",
+      "category": "business",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/business/deedarc-mcp-server-ai-business-tool/",
+      "pricing": "free",
+      "submitterGithub": "akii-technologies"
     },
     {
       "name": "Deep Swap AI",
