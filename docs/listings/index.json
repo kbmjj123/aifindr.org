@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T04:37:24.391Z",
+  "generatedAt": "2026-12-29T04:37:34.607Z",
   "items": [
     {
       "name": "17NAS",
@@ -144,6 +144,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/video/burning-bridges-ai-1/",
       "pricing": "paid",
       "submitterGithub": "dspwell"
+    },
+    {
+      "name": "Citelift",
+      "slug": "citelift-ai-marketing-tool",
+      "category": "marketing",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/marketing/citelift-ai-marketing-tool/",
+      "pricing": "paid",
+      "submitterGithub": "TwitchSID0606"
     },
     {
       "name": "Convertos.ai",
