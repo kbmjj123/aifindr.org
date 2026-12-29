@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T04:32:46.330Z",
+  "generatedAt": "2026-12-29T04:32:55.534Z",
   "items": [
     {
       "name": "AI Texture",
@@ -280,6 +280,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/writing/group-chat-name-generator-ai-writing-tool/",
       "pricing": "free",
       "submitterGithub": "Pipi-pixel-code"
+    },
+    {
+      "name": "Happy Birthday Song With Name",
+      "slug": "happy-birthday-song-with-name-ai-audio-tool",
+      "category": "audio",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/audio/happy-birthday-song-with-name-ai-audio-tool/",
+      "pricing": "freemium",
+      "submitterGithub": "jiawei89"
     },
     {
       "name": "HappyWan Prime",
