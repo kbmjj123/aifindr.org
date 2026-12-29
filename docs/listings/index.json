@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T04:31:59.930Z",
+  "generatedAt": "2026-12-29T04:32:25.320Z",
   "items": [
     {
       "name": "AI Texture",
@@ -472,6 +472,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/code/massvai/",
       "pricing": "freemium",
       "submitterGithub": "yangtaofast"
+    },
+    {
+      "name": "MeltDots",
+      "slug": "meltdots-ai-image-generator",
+      "category": "image",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/image/meltdots-ai-image-generator/",
+      "pricing": "freemium",
+      "submitterGithub": "boh5"
     },
     {
       "name": "Memfect",
