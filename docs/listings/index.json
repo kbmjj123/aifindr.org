@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T04:42:58.340Z",
+  "generatedAt": "2026-12-29T04:43:13.233Z",
   "items": [
     {
       "name": "10xhuman",
@@ -1032,6 +1032,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/video/sora2-hub-ai-video-generator/",
       "pricing": "freemium",
       "submitterGithub": "yangtaofast"
+    },
+    {
+      "name": "Spaceora",
+      "slug": "spaceora-ai-image-generator",
+      "category": "image",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/image/spaceora-ai-image-generator/",
+      "pricing": "freemium",
+      "submitterGithub": "zina26"
     },
     {
       "name": "SpriteGen",
