@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T04:38:18.810Z",
+  "generatedAt": "2026-12-29T04:38:33.578Z",
   "items": [
     {
       "name": "10xhuman",
@@ -680,6 +680,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/data/openfate-ai-data-tool/",
       "pricing": "freemium",
       "submitterGithub": "openfate-ai"
+    },
+    {
+      "name": "Orkas",
+      "slug": "orkas-ai-productivity-tool",
+      "category": "productivity",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/productivity/orkas-ai-productivity-tool/",
+      "pricing": "free",
+      "submitterGithub": "BlueSkyID666"
     },
     {
       "name": "Ozil Goal AI",
