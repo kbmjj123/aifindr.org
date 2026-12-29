@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T04:34:36.577Z",
+  "generatedAt": "2026-12-29T04:34:47.624Z",
   "items": [
     {
       "name": "17NAS",
@@ -384,6 +384,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/image/imgtoimg-ai/",
       "pricing": "freemium",
       "submitterGithub": "ycsr1349"
+    },
+    {
+      "name": "Influence",
+      "slug": "influence-ai-marketing-tool",
+      "category": "marketing",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/marketing/influence-ai-marketing-tool/",
+      "pricing": "paid",
+      "submitterGithub": "dennisw3255"
     },
     {
       "name": "Inplain",
