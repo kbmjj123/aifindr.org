@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T03:34:21.309Z",
+  "generatedAt": "2026-12-29T03:34:25.439Z",
   "items": [
     {
       "name": "AI Texture",
@@ -152,6 +152,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/video/faceblur-ai-video-generator/",
       "pricing": "free",
       "submitterGithub": "dspwell888"
+    },
+    {
+      "name": "FileForge",
+      "slug": "fileforge-ai-coding-tool",
+      "category": "code",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/code/fileforge-ai-coding-tool/",
+      "pricing": "free",
+      "submitterGithub": "andronaft"
     },
     {
       "name": "Footalytics",
