@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T04:44:14.544Z",
+  "generatedAt": "2026-12-29T04:44:27.381Z",
   "items": [
     {
       "name": "10xhuman",
@@ -928,6 +928,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/code/reaguide-ai-coding-tool/",
       "pricing": "free",
       "submitterGithub": "jiawei89"
+    },
+    {
+      "name": "Remio",
+      "slug": "remio-ai-productivity-tool",
+      "category": "productivity",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/productivity/remio-ai-productivity-tool/",
+      "pricing": "freemium",
+      "submitterGithub": "ShakeLv"
     },
     {
       "name": "Remix the Trend Free Background Remover",
