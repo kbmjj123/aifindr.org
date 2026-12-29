@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T04:36:48.379Z",
+  "generatedAt": "2026-12-29T04:36:58.332Z",
   "items": [
     {
       "name": "17NAS",
@@ -672,6 +672,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/image/petpicto-ai-image-generator/",
       "pricing": "freemium",
       "submitterGithub": "kaiorahubdesk-seo"
+    },
+    {
+      "name": "PhotoGenerAI",
+      "slug": "photogenerai",
+      "category": "image",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/image/photogenerai/",
+      "pricing": "freemium",
+      "submitterGithub": "waitlistSawana"
     },
     {
       "name": "Pic2Emoji",
