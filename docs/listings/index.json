@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T04:32:25.320Z",
+  "generatedAt": "2026-12-29T04:32:37.079Z",
   "items": [
     {
       "name": "AI Texture",
@@ -816,6 +816,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/video/talk-to-me-doja-ai/",
       "pricing": "paid",
       "submitterGithub": null
+    },
+    {
+      "name": "TeleWizard",
+      "slug": "telewizard-ai-business-tool",
+      "category": "business",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/business/telewizard-ai-business-tool/",
+      "pricing": "paid",
+      "submitterGithub": "ahmed-telewizard"
     },
     {
       "name": "The Video Translator",
