@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T04:34:05.312Z",
+  "generatedAt": "2026-12-29T04:34:14.986Z",
   "items": [
     {
       "name": "AEGIS",
@@ -736,6 +736,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/code/resume-claim-guard/",
       "pricing": "free",
       "submitterGithub": "korey2028-prog"
+    },
+    {
+      "name": "SFXMint",
+      "slug": "sfxmint-ai-audio-tool",
+      "category": "audio",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/audio/sfxmint-ai-audio-tool/",
+      "pricing": "freemium",
+      "submitterGithub": "flreey"
     },
     {
       "name": "SayItVid",
