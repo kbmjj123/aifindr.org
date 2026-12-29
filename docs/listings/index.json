@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T03:35:09.215Z",
+  "generatedAt": "2026-12-29T03:35:13.057Z",
   "items": [
     {
       "name": "AI Texture",
@@ -400,6 +400,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/video/makefacelessvideo-ai-video-generator/",
       "pricing": "freemium",
       "submitterGithub": "danne0051-lab"
+    },
+    {
+      "name": "Massvai",
+      "slug": "massvai",
+      "category": "code",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/code/massvai/",
+      "pricing": "freemium",
+      "submitterGithub": "yangtaofast"
     },
     {
       "name": "Memfect",
