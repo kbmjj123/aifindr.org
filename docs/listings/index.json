@@ -1,6 +1,14 @@
 {
-  "generatedAt": "2026-12-29T04:34:24.987Z",
+  "generatedAt": "2026-12-29T04:34:36.577Z",
   "items": [
+    {
+      "name": "17NAS",
+      "slug": "17nas-ai-coding-tool",
+      "category": "code",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/code/17nas-ai-coding-tool/",
+      "pricing": "free",
+      "submitterGithub": "AmigaMeow"
+    },
     {
       "name": "AEGIS",
       "slug": "aegis-ai-coding-tool",
