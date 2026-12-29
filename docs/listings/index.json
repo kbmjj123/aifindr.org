@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T04:37:08.500Z",
+  "generatedAt": "2026-12-29T04:37:24.391Z",
   "items": [
     {
       "name": "17NAS",
@@ -824,6 +824,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/code/resume-claim-guard/",
       "pricing": "free",
       "submitterGithub": "korey2028-prog"
+    },
+    {
+      "name": "Rolko",
+      "slug": "rolko-ai-learning-tool",
+      "category": "education",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/education/rolko-ai-learning-tool/",
+      "pricing": "freemium",
+      "submitterGithub": "R0leeX"
     },
     {
       "name": "SFXMint",
