@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T04:35:17.618Z",
+  "generatedAt": "2026-12-29T04:35:28.689Z",
   "items": [
     {
       "name": "17NAS",
@@ -24,6 +24,14 @@
       "url": "https://kbmjj123.github.io/aifindr.org/listings/image/ai-texture/",
       "pricing": "freemium",
       "submitterGithub": "chenxingyuoo"
+    },
+    {
+      "name": "AI Tools Radar",
+      "slug": "ai-tools-radar",
+      "category": "research",
+      "url": "https://kbmjj123.github.io/aifindr.org/listings/research/ai-tools-radar/",
+      "pricing": "free",
+      "submitterGithub": "ShakeLv"
     },
     {
       "name": "AI Video Toolkit",
