@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Submit an AI tool
+    url: https://aifindr.org/submit
+    about: All AI tool submissions go through the online form (approved tools receive 3 permanent dofollow backlinks). GitHub issues are for bug reports and code improvements only.
