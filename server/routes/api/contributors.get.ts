@@ -1,9 +1,10 @@
 import { getEnv } from '~/server/utils/env'
+import { cacheGet, cachePut } from '~/server/utils/cache'
 
 export default defineEventHandler(async (event) => {
   const env = getEnv(event)
 
-  const cached = await env.CACHE.get('contributors', 'json')
+  const cached = await cacheGet<unknown[]>(env, 'contributors')
   if (cached) return cached
 
   const { results } = await env.DB.prepare(`
@@ -22,7 +23,7 @@ export default defineEventHandler(async (event) => {
     ORDER BY toolCount DESC, joined ASC
   `).all()
 
-  await env.CACHE.put('contributors', JSON.stringify(results), { expirationTtl: 3600 })
+  await cachePut(env, 'contributors', results)
 
   return results
 })

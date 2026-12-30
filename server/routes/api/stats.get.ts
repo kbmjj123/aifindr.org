@@ -1,15 +1,14 @@
 import { getEnv } from '~/server/utils/env'
+import { cacheGet, cachePut } from '~/server/utils/cache'
 
 export default defineEventHandler(async (event) => {
   const env = getEnv(event)
   const cacheKey = 'stats:v2'
 
-  const cached = await env.CACHE.get(cacheKey, 'json') as {
+  const cached = await cacheGet<{
     tools: number; categories: number; contributors: number; sites: number; lists: number
-  } | null
-  if (cached) {
-    return cached
-  }
+  }>(env, cacheKey)
+  if (cached) return cached
 
   const toolCount = await env.DB.prepare(
     "SELECT COUNT(*) as count FROM tools WHERE status = 'active'"
@@ -39,7 +38,7 @@ export default defineEventHandler(async (event) => {
     lists: listCount?.count || 0,
   }
 
-  await env.CACHE.put(cacheKey, JSON.stringify(stats), { expirationTtl: 3600 })
+  await cachePut(env, cacheKey, stats)
 
   return stats
 })

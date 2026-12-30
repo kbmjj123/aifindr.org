@@ -1,5 +1,6 @@
 import { createError, readBody } from 'h3'
 import { getEnv, siteUrl } from '~/server/utils/env'
+import { cacheDelete } from '~/server/utils/cache'
 import { verifyAdmin } from '~/server/utils/auth'
 import { getNotifyEmail, sendEmail } from '~/server/utils/email'
 import { notifySearchEngines } from '~/server/utils/seo'
@@ -60,8 +61,8 @@ export default defineEventHandler(async (event) => {
     WHERE id = ?
   `).bind(status, rejectReason || null, reviewerNote || null, now, now, toolId).run()
 
-  await env.CACHE.delete('stats:v2')
-  await env.CACHE.delete('sitemap-xml')
+  await cacheDelete(env, 'stats:v2')
+  await cacheDelete(env, 'sitemap-xml')
 
   const toolName = String(tool.name || '')
   const toolSlug = String(tool.slug || '')

@@ -1,4 +1,5 @@
 import { getEnv } from '~/server/utils/env'
+import { cacheGet, cachePut } from '~/server/utils/cache'
 
 export default defineEventHandler(async (event) => {
   const env = getEnv(event)
@@ -8,12 +9,10 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 400, statusMessage: 'Missing slug' })
   }
 
-  // Try KV cache first
+  // 尝试 KV 缓存（容错，超限静默回退 D1）
   const cacheKey = `blog:${slug}`
-  const cached = await env.CACHE.get(cacheKey)
-  if (cached) {
-    try { return JSON.parse(cached) } catch { /* stale, re-fetch */ }
-  }
+  const cached = await cacheGet(env, cacheKey)
+  if (cached) return cached
 
   const post = await env.DB.prepare(
     `SELECT p.id, p.slug, p.status, p.published_at, p.created_at, p.updated_at,
@@ -54,8 +53,7 @@ export default defineEventHandler(async (event) => {
     translations,
   }
 
-  // Cache for 1 hour
-  await env.CACHE.put(cacheKey, JSON.stringify(result), { expirationTtl: 3600 })
+  await cachePut(env, cacheKey, result)
 
   return result
 })

@@ -1,5 +1,6 @@
 import { createError, readBody } from 'h3'
 import { getEnv } from '~/server/utils/env'
+import { cacheDelete } from '~/server/utils/cache'
 import { verifyAdmin } from '~/server/utils/auth'
 import { writeListingPage, writeListingsIndex, safeHttpUrl } from '~/server/utils/githubBacklink'
 
@@ -126,10 +127,10 @@ export default defineEventHandler(async (event) => {
 
   if (!dryRun && report.written > 0) {
     await writeListingsIndex(env)
-    await env.CACHE.delete('stats').catch(() => {})
-    await env.CACHE.delete('sitemap-xml').catch(() => {})
-    await env.CACHE.delete('contributors').catch(() => {})
-    await env.CACHE.delete('tools-links').catch(() => {})
+    await cacheDelete(env, 'stats')
+    await cacheDelete(env, 'sitemap-xml')
+    await cacheDelete(env, 'contributors')
+    await cacheDelete(env, 'tools-links')
   }
 
   return report

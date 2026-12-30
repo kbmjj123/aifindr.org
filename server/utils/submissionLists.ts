@@ -4,6 +4,7 @@
  * 因此快照刷新不会冲掉人工选品。
  */
 import type { CloudflareEnv } from './env'
+import { cacheDelete } from './cache'
 import { compileFilters, compileSort } from './submissionFilters'
 import type { FilterExpression, SortRule, SubmissionList } from '~/types/submissionSite'
 
@@ -114,17 +115,21 @@ export async function refreshList(
   return { slug: list.slug, before: beforeSet.size, after: slugs.length, joined: joined.length, left: left.length }
 }
 
-/** 失效榜单/目录相关 KV 缓存。详情页已改为 D1 直读，不再产生 submission-site:* 键。 */
+/** 失效榜单/目录相关 KV 缓存。
+ *  高基数 key 已收敛为固定 key，因此只做定点删除，不再 `CACHE.list({ prefix })` + 逐条 delete
+ *  造成删除风暴（删除同样计入 Workers Free 每日 1,000 次写入/删除额度）。 */
 export async function invalidateSubmissionCaches(env: CloudflareEnv, listSlug?: string) {
-  await env.CACHE.delete('submission-lists:index')
-  await env.CACHE.delete('submission-sites:facets')
-
-  const prefixes = [
-    listSlug ? `submission-list:${listSlug}:` : 'submission-list:',
-    'submission-sites:',
+  const keys = [
+    'submission-lists:index',
+    'submission-sites:facets',
+    'submission-sites:default',
+    'submission-sites:directory:indexed',
   ]
-  for (const prefix of prefixes) {
-    const listed = await env.CACHE.list({ prefix })
-    await Promise.all(listed.keys.map(key => env.CACHE.delete(key.name)))
+  if (listSlug) {
+    keys.push(`submission-list:${listSlug}`)
+  } else {
+    const { results } = await env.DB.prepare('SELECT slug FROM submission_lists').all<{ slug: string }>()
+    for (const row of results || []) keys.push(`submission-list:${row.slug}`)
   }
+  await Promise.all(keys.map(key => cacheDelete(env, key)))
 }

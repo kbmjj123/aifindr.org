@@ -1,11 +1,12 @@
 import { getEnv } from '~/server/utils/env'
+import { cacheGet, cachePut } from '~/server/utils/cache'
 import type { SubmissionList } from '~/types/submissionSite'
 
 const CACHE_KEY = 'submission-lists:index'
 
 export default defineEventHandler(async (event) => {
   const env = getEnv(event)
-  const cached = await env.CACHE.get(CACHE_KEY, 'json')
+  const cached = await cacheGet<{ lists: SubmissionList[]; total: number }>(env, CACHE_KEY)
   if (cached) return cached
 
   const { results } = await env.DB.prepare(`
@@ -16,6 +17,6 @@ export default defineEventHandler(async (event) => {
   `).all<SubmissionList>()
 
   const response = { lists: results || [], total: (results || []).length }
-  await env.CACHE.put(CACHE_KEY, JSON.stringify(response), { expirationTtl: 3600 })
+  await cachePut(env, CACHE_KEY, response)
   return response
 })

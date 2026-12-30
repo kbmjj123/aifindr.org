@@ -1,5 +1,6 @@
 import { createError, readBody } from 'h3'
 import { getEnv, siteUrl } from '~/server/utils/env'
+import { cacheDelete } from '~/server/utils/cache'
 import { verifyAdmin } from '~/server/utils/auth'
 import { getNotifyEmail, sendEmail } from '~/server/utils/email'
 import { notifySearchEngines } from '~/server/utils/seo'
@@ -245,10 +246,10 @@ export default defineEventHandler(async (event) => {
     }
   }
 
-  await env.CACHE.delete('stats').catch(() => {})
-  await env.CACHE.delete('sitemap-xml').catch(() => {})
-  await env.CACHE.delete('contributors').catch(() => {})
-  await env.CACHE.delete('tools-links').catch(() => {})
+  await cacheDelete(env, 'stats')
+  await cacheDelete(env, 'sitemap-xml')
+  await cacheDelete(env, 'contributors')
+  await cacheDelete(env, 'tools-links')
 
   // PR 评论（三条链接）→ 最后再 merge；评论/merge 失败都不影响已发布的数据
   const prComment = [

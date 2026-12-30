@@ -1,9 +1,10 @@
 import { getEnv } from '~/server/utils/env'
+import { cacheGet, cachePut } from '~/server/utils/cache'
 
 export default defineEventHandler(async (event) => {
   const env = getEnv(event)
 
-  const cached = await env.CACHE.get('tools-links', 'json')
+  const cached = await cacheGet<Record<string, { slug: string; category: string }>>(env, 'tools-links')
   if (cached) return cached
 
   const { results } = await env.DB.prepare(
@@ -21,7 +22,7 @@ export default defineEventHandler(async (event) => {
     if (noWww !== normalized) map[noWww] = { slug: row.slug, category: row.category }
   }
 
-  await env.CACHE.put('tools-links', JSON.stringify(map), { expirationTtl: 3600 })
+  await cachePut(env, 'tools-links', map)
 
   return map
 })

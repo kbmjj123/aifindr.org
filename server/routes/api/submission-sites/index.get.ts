@@ -1,5 +1,6 @@
 import { getQuery } from 'h3'
 import { getEnv } from '~/server/utils/env'
+import { cacheGet, cachePut } from '~/server/utils/cache'
 import {
   compileFilters, compileSearch, compileSort, parseSiteQuery,
 } from '~/server/utils/submissionFilters'
@@ -9,7 +10,8 @@ const FACET_CACHE_KEY = 'submission-sites:facets'
 
 export default defineEventHandler(async (event): Promise<SubmissionSiteListResponse> => {
   const env = getEnv(event)
-  const parsed = parseSiteQuery(getQuery(event) as Record<string, unknown>)
+  const query = getQuery(event) as Record<string, unknown>
+  const parsed = parseSiteQuery(query)
   const filters = compileFilters(parsed.expression)
   const search = compileSearch(parsed.search)
   const where = `s.status = 'active'${filters.where}${search.where}`
@@ -17,13 +19,14 @@ export default defineEventHandler(async (event): Promise<SubmissionSiteListRespo
   const orderBy = compileSort(parsed.sort)
   const offset = (parsed.page - 1) * parsed.pageSize
 
-  // 无关键词时缓存结果；带搜索词的组合太多，直接查库
-  const cacheKey = parsed.search
-    ? ''
-    : `submission-sites:${parsed.page}:${parsed.pageSize}:${orderBy}:${filters.where}:${filters.params.join('|')}`
+  // 仅缓存默认无筛选视图（单一固定 key），避免筛选/排序/分页组合导致 key 爆炸；
+  // 其余组合直查 D1（848 行，查询很快），读写失败静默降级
+  const isDefaultView = !parsed.search && !filters.where
+    && parsed.page === 1 && parsed.pageSize === 24 && !query.sort
+  const cacheKey = isDefaultView ? 'submission-sites:default' : ''
   if (cacheKey) {
-    const cached = await env.CACHE.get(cacheKey, 'json')
-    if (cached) return cached as SubmissionSiteListResponse
+    const cached = await cacheGet<SubmissionSiteListResponse>(env, cacheKey)
+    if (cached) return cached
   }
 
   const countRow = await env.DB.prepare(
@@ -46,14 +49,14 @@ export default defineEventHandler(async (event): Promise<SubmissionSiteListRespo
   }
 
   if (cacheKey) {
-    await env.CACHE.put(cacheKey, JSON.stringify(response), { expirationTtl: 3600 })
+    await cachePut(env, cacheKey, response)
   }
   return response
 })
 
 async function loadFacets(env: ReturnType<typeof getEnv>): Promise<SubmissionFacets> {
-  const cached = await env.CACHE.get(FACET_CACHE_KEY, 'json')
-  if (cached) return cached as SubmissionFacets
+  const cached = await cacheGet<SubmissionFacets>(env, FACET_CACHE_KEY)
+  if (cached) return cached
 
   const row = await env.DB.prepare(`
     SELECT
@@ -101,6 +104,6 @@ async function loadFacets(env: ReturnType<typeof getEnv>): Promise<SubmissionFac
     },
   }
 
-  await env.CACHE.put(FACET_CACHE_KEY, JSON.stringify(facets), { expirationTtl: 3600 })
+  await cachePut(env, FACET_CACHE_KEY, facets)
   return facets
 }

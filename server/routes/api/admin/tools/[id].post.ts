@@ -1,5 +1,6 @@
 import { createError, getRouterParam, readBody } from 'h3'
 import { getEnv } from '~/server/utils/env'
+import { cacheDelete } from '~/server/utils/cache'
 import { verifyAdmin } from '~/server/utils/auth'
 import { writeListingPage, writeListingsIndex } from '~/server/utils/githubBacklink'
 import { CATEGORIES } from '~/types/category'
@@ -162,8 +163,8 @@ export default defineEventHandler(async (event) => {
   }
 
   // ── clear KV cache ────────────────────────────────────────
-  await env.CACHE.delete('stats:v2').catch(() => {})
-  await env.CACHE.delete('sitemap-xml').catch(() => {})
+  await cacheDelete(env, 'stats:v2')
+  await cacheDelete(env, 'sitemap-xml')
 
   return { success: true, id }
 })

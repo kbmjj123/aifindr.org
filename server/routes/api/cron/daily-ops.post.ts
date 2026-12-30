@@ -1,5 +1,6 @@
 import { logger } from '~/server/utils/logger'
 import { getEnv, siteUrl } from '~/server/utils/env'
+import { cacheDelete } from '~/server/utils/cache'
 import { getNotifyEmail, sendEmail } from '~/server/utils/email'
 import { assertCronSecret } from '~/server/utils/cronAuth'
 import type { UserRecord } from '~/server/utils/jwt'
@@ -46,7 +47,7 @@ export default defineEventHandler(async (event) => {
   }
 
   // Refresh KV stats cache
-  await env.CACHE.delete('stats:v2')
+  await cacheDelete(env, 'stats:v2')
   logger.info('cron', 'Cron 1: KV stats cache cleared')
 
   return { success: true, message: 'Daily ops completed' }

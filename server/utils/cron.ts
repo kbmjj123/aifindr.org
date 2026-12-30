@@ -1,6 +1,7 @@
 import { logger } from './logger'
 import type { CloudflareEnv } from './env'
 import { siteUrl } from './env'
+import { cacheDelete } from './cache'
 import { getNotifyEmail, sendEmail } from './email'
 import type { UserRecord } from './jwt'
 
@@ -42,7 +43,7 @@ export async function handleCronDailyOps(env: CloudflareEnv): Promise<void> {
     logger.info('cron', `Cron 1: Found ${staleTools.length} stale pending tools, sent B-07 reminders`)
   }
 
-  await env.CACHE.delete('stats:v2')
+  await cacheDelete(env, 'stats:v2')
   logger.info('cron', 'Cron 1: KV stats cache cleared')
 }
 
@@ -227,7 +228,7 @@ export async function handleCronSubmissionSitesCheck(env: CloudflareEnv): Promis
   }
 
   logger.info('cron', `Cron 5: checked ${(sites || []).length} submission sites, ${unreachable} unreachable`)
-  await env.CACHE.delete('submission-sites:facets').catch(() => {})
+  await cacheDelete(env, 'submission-sites:facets')
   return { checked: (sites || []).length, unreachable }
 }
 
@@ -299,7 +300,7 @@ export async function handleCronDomainRating(env: CloudflareEnv): Promise<{ chec
   }
 
   logger.info('cron', `Cron 6: refreshed page_rank for ${targets.length} sites, ${updated} ranked`)
-  await env.CACHE.delete('submission-sites:facets').catch(() => {})
+  await cacheDelete(env, 'submission-sites:facets')
   return { checked: targets.length, updated, skipped: false }
 }
 

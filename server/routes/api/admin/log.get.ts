@@ -6,6 +6,7 @@
  */
 
 import { getEnv } from '~/server/utils/env'
+import { cacheGet } from '~/server/utils/cache'
 
 export default defineEventHandler(async (event) => {
   // TODO: 在此加你的管理员鉴权校验
@@ -19,13 +20,13 @@ export default defineEventHandler(async (event) => {
   const limit = Math.min(Number(query.limit) || 50, 200)
 
   // 读取日志 key 列表
-  const listRaw = await env.CACHE.get('logs:index', 'json') as string[] | null
+  const listRaw = await cacheGet<string[]>(env, 'logs:index')
   const list = listRaw ?? []
 
   // 批量读取日志内容
   const logs = await Promise.all(
     list.slice(0, limit * 3).map((key) =>
-      env.CACHE.get(key, 'json').catch(() => null)
+      cacheGet(env, key)
     )
   )
 

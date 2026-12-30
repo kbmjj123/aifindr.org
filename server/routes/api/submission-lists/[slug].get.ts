@@ -1,5 +1,6 @@
 import { createError, getQuery, getRouterParam } from 'h3'
 import { getEnv } from '~/server/utils/env'
+import { cacheGet, cachePut } from '~/server/utils/cache'
 import type { SubmissionList, SubmissionSite, SubmissionListDetailResponse } from '~/types/submissionSite'
 
 export default defineEventHandler(async (event): Promise<SubmissionListDetailResponse> => {
@@ -18,9 +19,11 @@ export default defineEventHandler(async (event): Promise<SubmissionListDetailRes
   ).bind(slug).first<SubmissionList>()
   if (!list) throw createError({ statusCode: 404, statusMessage: 'List not found' })
 
-  const cacheKey = `submission-list:${slug}:${page}:${pageSize}`
-  const cached = await env.CACHE.get(cacheKey, 'json')
-  if (cached) return cached as SubmissionListDetailResponse
+  // 仅缓存默认首屏（page=1, pageSize=48，与页面一致），避免 page/pageSize 组合产生大量 key
+  const isDefaultView = page === 1 && pageSize === 48
+  const cacheKey = isDefaultView ? `submission-list:${slug}` : ''
+  const cached = cacheKey ? await cacheGet<SubmissionListDetailResponse>(env, cacheKey) : null
+  if (cached) return cached
 
   const snapshotId = list.snapshot_id || ''
   const countRow = await env.DB.prepare(`
@@ -47,6 +50,6 @@ export default defineEventHandler(async (event): Promise<SubmissionListDetailRes
     pageSize,
   }
 
-  await env.CACHE.put(cacheKey, JSON.stringify(response), { expirationTtl: 3600 })
+  if (cacheKey) await cachePut(env, cacheKey, response)
   return response
 })

@@ -1,5 +1,6 @@
 import { createError } from 'h3'
 import { getEnv } from '~/server/utils/env'
+import { cacheDelete } from '~/server/utils/cache'
 import { verifyAdmin } from '~/server/utils/auth'
 
 export default defineEventHandler(async (event) => {
@@ -74,9 +75,9 @@ export default defineEventHandler(async (event) => {
   }
 
   // Clear cache
-  await env.CACHE.delete(`blog:${oldSlug}`)
+  await cacheDelete(env, `blog:${oldSlug}`)
   if (slug && slug !== oldSlug) {
-    await env.CACHE.delete(`blog:${slug}`)
+    await cacheDelete(env, `blog:${slug}`)
   }
 
   return { success: true }
